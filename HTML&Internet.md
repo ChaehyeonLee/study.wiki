@@ -70,6 +70,9 @@ HTML은 쉽지만 매우 중요하다. <br>
 5. < meta >
 
 html의 모든 태그들은 < head > 또는 < body > 둘 중 하나의 태그 아래에 놓이게 된다. <br>
+
+![img3](https://github.com/ChaehyeonLee/study/blob/master/github_wiki_imgs/HTML%26Internet_img3.PNG)
+
 < html > 위에는 항상 관용적으로 < !doctype html >을 써서 이 문서는 html이다 라는 것을 표현한다.<br>
 <br>
 

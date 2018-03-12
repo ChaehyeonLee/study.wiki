@@ -70,5 +70,15 @@ HTML은 쉽지만 매우 중요하다. <br>
 5. < meta >
 
 html의 모든 태그들은 < head > 또는 < body > 둘 중 하나의 태그 아래에 놓이게 된다. <br>
-< html > 위에는 항상 관용적으로 < !doctype html >을 써서 이 문서는 html이다 라는 것을 표현한다.
+< html > 위에는 항상 관용적으로 < !doctype html >을 써서 이 문서는 html이다 라는 것을 표현한다.<br>
+<br>
 
+< title > 태그는 아래와 같이 사용된다. <br>
+< title > 제목1 < /title > 
+![img2](https://github.com/ChaehyeonLee/study/blob/master/github_wiki_imgs/HTML%26Internet_img2.PNG)
+
+검색엔진은 이 title을 책 표지와 같은 정보로서 사용한다. <br>
+<br>
+
+HTML을 UTF-8 형식으로 작성했을 때, 웹 브라우저도 UTF-8로 페이지를 열어야 한글이 이상하게 표현되는 상황이 발생하지 않는다. 이때, 웹 브라우저에게 "UTF-8"로 문서를 열어라! 라고 이야기 해줄 때 사용하는 태그는 < meta > 태그. 예를 들어 아래와 같이 사용한다. <br>
+< meta charset="utf-8" > <br>

@@ -103,7 +103,7 @@ Internet을 도시에 비유하면 WEB은 건물하나, Internet을 도로에 �
 
 ![img4](https://github.com/ChaehyeonLee/study/blob/master/github_wiki_imgs/HTML%26Internet_img4.PNG)
 
-핵 공격에도 견뎌낼 수 있는 분산된 통신 시스템의 필요성이 생김(처음에는 중앙 집중형) -> 인터넷 <br>
+핵 공격에도 견뎌낼 수 있도록 분산된 통신 시스템의 필요성이 생김(처음에는 중앙 집중형) -> 인터넷 <br>
 
 ( info.cern.ch -> home of the first website ) <br>
 

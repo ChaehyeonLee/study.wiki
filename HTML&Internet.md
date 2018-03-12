@@ -62,7 +62,7 @@ HTML은 쉽지만 매우 중요하다. <br>
 
 비슷한 예로, 시각적 아름다움을 위해 문자까지 통으로 이미지로 만들어버리면 **web의 accessibility**(예: 시각장애인의 경우 글자를 읽어주는 기능을 이용할 수 없음)의 측면에서도,**검색엔진**의 입장에서도 존재하지 않는 정보가 된다.
 
-## 사용 빈도수가 가장 높은 TAG 5개
+## 3. 사용 빈도수가 가장 높은 TAG 5개
 1. < head >: 본문을 설명
 2. < body >: 본문
 3. < html >: head와 body를 감싸는 최고위층 태그
@@ -78,6 +78,7 @@ html의 모든 태그들은 < head > 또는 < body > 둘 중 하나의 태그 �
 
 < title > 태그는 아래와 같이 사용된다. <br>
 < title > 제목1 < /title > 
+
 ![img2](https://github.com/ChaehyeonLee/study/blob/master/github_wiki_imgs/HTML%26Internet_img2.PNG)
 
 검색엔진은 이 title을 책 표지와 같은 정보로서 사용한다. <br>
@@ -85,3 +86,19 @@ html의 모든 태그들은 < head > 또는 < body > 둘 중 하나의 태그 �
 
 HTML을 UTF-8 형식으로 작성했을 때, 웹 브라우저도 UTF-8로 페이지를 열어야 한글이 이상하게 표현되는 상황이 발생하지 않는다. 이때, 웹 브라우저에게 "UTF-8"로 문서를 열어라! 라고 이야기 해줄 때 사용하는 태그는 < meta > 태그. 예를 들어 아래와 같이 사용한다. <br>
 < meta charset="utf-8" > <br>
+
+
+## 4. < a > 태그
+anchor(닻)의 첫 글자를 딴 < a > 태그는, 검색엔진들이 전 세계의 웹을 항해하면서 웹페이지를 발견할 수 있게 했고, < a > 태그가 없었다면 모든 웹페이지들은 고립되었을 것. "정보의 바다에 정박한다." <br>
+< a > 태그의 기능은 '링크 기능' <br>
+< a > 태그는 아래와 같이 사용 가능
+```html
+< a href="https:// ~ " target="_blank" title="html5 specification">링크될 텍스트</a>
+```   
+위의 예에서, href는 h:hypertext, ref: reference 로 링크될 주소를 가르키고, target="_blank"는 링크를 새 tap에서 열고 싶을 때, title은 링크를 누르기 전에 마우스를 올려 놓으면 툴 팁으로 이 링크가 어떤 링크인지 알려주고 싶을 때 사용된다. <br>
+
+
+# Internet
+Internet을 도시에 비유하면 WEB은 건물하나, Internet을 도로에 비유하면 WEB은 자동차 한 대.
+
+

@@ -101,4 +101,20 @@ anchor(닻)의 첫 글자를 딴 < a > 태그는, 검색엔진들이 전 세계�
 # Internet
 Internet을 도시에 비유하면 WEB은 건물하나, Internet을 도로에 비유하면 WEB은 자동차 한 대.
 
+![img4](https://github.com/ChaehyeonLee/study/blob/master/github_wiki_imgs/HTML%26Internet_img4.PNG)
+
+핵 공격에도 견뎌낼 수 있는 분산된 통신 시스템의 필요성이 생김(처음에는 중앙 집중형) -> 인터넷 <br>
+
+( info.cern.ch -> home of the first website ) <br>
+
+인터넷은 최소한 두 대의 컴퓨터가 필요하다. 하나는 client로 동작하고, 하나는 server로 동작하게 될 것. web의 경우에 client는 web browser가 되고 server는 web server가 된다. 기본적으로, 웹 브라우저는 웹 서버에 request를 보내고 이 요청에 따라 웹 서버가 웹 브라우저에게 response를 보내주는 방식이다. <br>
+
+(http는 Hyper Text Transfer Protocol을 나타내며 웹 브라우저와 웹 서버가 서로 통신할 때 사용된다.)
+
+# 참고
+웹페이지를 만들 때, <br>
+댓글 기능은, "DISQUES" 또는 "LiveRe"라는 서비스를 이용하면 쉽게 할 수 있다. <br>
+방문자와의 채팅 기능은, "tawk"라는 서비스를 이용하면 쉽게 할 수 있다. <br>
+웹사이트 방문자 분석기는 "Google Analytics"서비스를 이용해 쉽게 할 수 있다.
+ 
 

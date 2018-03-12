@@ -1,9 +1,10 @@
+# HTML
 > **HTML(HyperText Markup Language)** 은 Web page를 만드는 코드. <br>
 이때, Web은 **public domain**(마치 바다처럼 특정 기업이 독점하지 않는다). <br>
 HTML은 쉽지만 매우 중요하다. <br>
 최신 버전에서 150+개의 TAG들이 존재하지만, 평균적으로 web page들은 약 25개 정도의 **TAG**들을 사용한다. <br>
 
-## HTML의 TAG들
+## 1. HTML의 TAG들
 ```html
 <strong>강조하기</strong>
 <u>언더라인_밑줄</u>
@@ -11,14 +12,57 @@ HTML은 쉽지만 매우 중요하다. <br>
 <h6>제일_작은_글씨_제목</h2>
 <br> : 줄 바꿈, 닫는 태그는 없음
 <p>단락(paragraph)태그</p>
+<img> : 이미지
+<ul><li>리스트의 항목</li>'''</ul>
+<ol><li>리스트의 항목</li>'''</ol> : 리스트의 항목들 앞에 숫자를 numbering
+<table><tr><td>테이블의 항목</td></tr></table> : 표
+```
+이미지 태그인 < img >는 이름 만으로는 정보가 부족하다. 이때 필요한 것이 속성(Attribute).<br>
+예를 들어, <br>
+< img src="coding.jpg" width="100%" > <br>
+에서는 src와 width가 img 태그의 속성이다. <br>
+<br>
+부모 태그&자식 태그: 부모 태그는 포함하는 태그를 의미하고, 자식 태그는 포함되는 태그를 의미한다. <br>
+예를 들어 목차, 목록, <u>li</u>st를 의미하는 < li >< /li > 태그는 아래와 같이 사용했을 때,
+```html
+<li>항목A_1</li>
+<li>항목A_2</li>
+<li>항목A_3</li>
+
+<li>항목B_1</li>
+<li>항목B_2</li>
+<li>항목B_3</li>
+```
+어디서부터 어디까지가 서로 연관된 항목인지를 알 수 없기때문에, '항목A_1' 부터 '항목B_3'까지를 모두 같은 그룹으로 생각하게 된다. 이때, < li >태그의 부모 태그로 < ul >< /ul >태그를 사용한다.(Grouping). 만약 리스트를 나열할 때, 자동으로 숫자를 numbering하고 싶으면 < ul >태그 대신에 < ol > 태그를 사용하면 된다.(ul: unordered list, ol: ordered list). <br>
+
+<br>
+표를 나타내는 < table >태그는 아래와 같이 3가지 태그가 같이 사용됨
+
+```html
+<table>
+  <tr>
+     <td>내용1</td>
+     <td>내용2</td>
+         '''
+  </tr>
+  <tr>
+    '''
+  </tr>
+  '''
+</table>
 ```
 
-## TAG가 담는 '정보'
+
+## 2. TAG가 담는 '정보'
 단락을 표현할 때는 <br>을 써서 줄 바꿈을 하는 것보다 <p></p>를 사용하는것이 좋음 <- 정보론적으로 좀 더 가치있기 때문 <br>
 <p></p>태그는 정해진 여백(css를 이용)만큼 단락 사이가 벌어지기 때문에 시각적 자유도는 떨어짐 <br>
 그러나 '정보'를 탄탄히 하는 훨씬 중요한 issue <br>
 
+![img1](https://github.com/ChaehyeonLee/study/blob/master/github_wiki_imgs/HTML%26Internet_img1.PNG)
 
+비슷한 예로, 시각적 아름다움을 위해 문자까지 통으로 이미지로 만들어버리면 **web의 accessibility**(예: 시각장애인의 경우 글자를 읽어주는 기능을 이용할 수 없음)의 측면에서도,**검색엔진**의 입장에서도 존재하지 않는 정보가 된다.
+
+##
 
 
 

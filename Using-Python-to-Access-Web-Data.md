@@ -81,4 +81,47 @@ findadll('^From .*@([^ ]*)', lin) <br>
 ```
 line을 찾아서 '@'문자 뒤의 '공백이 아닌 문자가 0번 또는 그 이상 반복되는'부분 만을 추출하는 표현식이라는 것을 알 수 있다.<br>
 <br>
-Regular Expression에서 사용되는 character를 regular expression으로 사용하지 않고, 그 문자 그대로를 의미하게 사용하고 싶으면 ' \ '를 앞에 붙이면 된다. 예를 들어 ' $ '문자를 문자 그대로 달러를 의미하게 하고 싶으면 ' \\$ '라고 적으면 된다.
+Regular Expression에서 사용되는 character를 regular expression으로 사용하지 않고, 그 문자 그대로를 의미하게 사용하고 싶으면 ' \ '를 앞에 붙이면 된다. 예를 들어 ' $ '문자를 문자 그대로 달러를 의미하게 하고 싶으면 ' \\$ '라고 적으면 된다.<br>
+# Networks and Sockets
+## 1. Networked Technology
+> “In computer networking, an Internet socket or network socket is an endpoint of a bidirectional inter-process communication flow across an Internet Protocol-based computer network, such as the Internet.”
+
+Common TCP Ports
+```html
+Telnet(23) - Login
+SSH(22) - Secure Login
+HTTP(80)
+HTTPS(443) - Secure
+SMTP(25) - Mail
+IMAP(143/220/993) - Mail Retreival
+POP(109/110) - Mail Retrieval
+DNS(53) - Domain Name
+FTP(21) - File Transfer
+```
+python에서는 아래 3줄의 코드만 작성하면 socket을 이용해 Host에 connect할 수 있다.
+```python
+import socket
+mysock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+mysock.connect( ('data.pr4e.org', 80) )
+```
+
+## Hypertext Transfer Protocol(HTTP)
+HTTP는 브라우저가 인터넷을 통해 서버로 부터 web documents를 retrieve하기 위한 set of rules 이다. <br>
+python으로 socket을 통해 Host에 request를 보내고 response를 받는 코드는 아래와 같이 할 수 있다.
+```python
+import socket
+
+mysock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+mysock.connect(('data.pr4e.org', 80))
+
+#파이썬의 string은 unicode로 되어있기 때문에 utf-8으로 인코딩
+cmd = 'GET http://data.pr4e.org/romeo.txt HTTP/1.0\r\n\r\n'.encode()
+mysock.send(cmd)
+
+while True:
+    data = mysock.recv(512)
+    if (len(data) < 1):
+        break
+    print(data.decode(),end='')
+mysock.close()
+```

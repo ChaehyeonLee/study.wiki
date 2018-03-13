@@ -36,3 +36,48 @@ line을 찾아내게 된다. <br>
 ```
 line을 찾아내게 된다. <br>
 
+## 2. Extracting Data
+re.search() 함수는 그 string이 regular expression에 매치되는지 않는지에 대한 True/False를 반환한다. <br>
+만약 매칭되는 strings가 추출되기를 원한다면, re.findall()함수를 사용해야 한다. 추출된 string은 list로 반환된다.<br>
+<br>
+대괄호([])안의 문자 또는 숫자는 하나의 digit을 의미한다. <br>
+[0-9]+ 의 경우에는 +가 하나 또는 그 이상을 의미하므로 하나 또는 그 이상의 digit을 의미한다. <br>
+<br>
+문자의 반복을 의미하는 * 와 + 는 바깥 방향(outward)으로 뻗어나간다. <br>
+이때, Greedy Matching의 개념을 생각할 수 있는데, <br>
+^F.+:의 경우를 생각해보자
+```html
+^F        'F' 문자로 시작하고
+.+        하나 이상의 아무(any) 문자가 나오고
+:         콜론(:)으로 끝나는
+```
+line을 찾아내는 표현식이다. 이때, 만약 여러 line 중에 'From: Using the: character'이라는 line이 있다고 생각해보자<br>
+이 경우에는 과연, 'From:'을 가져와야 할까 아니면 'From: Using the:'를 가져와야할까? <br>
+Greedy Matching을 사용하게 되면, 최대한으로 크게 가져오게 되므로 'From: Using the:'를 가져오게 되고<br>
+Non-Greedy Matching을 사용하게 되면, 매치되는 최소 크기로 가져오게 되므로 'From:'을 가져오게 된다.<br>
+Greedy Matching을 사용하려면 * 또는 + 만 사용하면 되고, <br>
+Non-Greedy Matching을 사용하려면 * 또는 + 뒤에 ?를 붙여서 사용하면 된다. <br>
+<br>
+또 다른 예를 생각해보자 <br>
+From emailaddress@uct.ac.za Sat Jan 5 09:14:16 2018 <br>
+의 경우 \S+@\S+를 사용하게 되면 Greedy Matching을 사용하므로 'emailaddress@uct.ac.za'를 가져오게 되지만, <br>
+\S+?@\S+?와 같이 Non-Greedy Matching을 사용하게 되면 s@u만을 가져오게 된다. <br>
+그러나 이 경우에서 \S+@\S+ 와 같이 email주소를 가져오는것은 좋은 방법이 아니다. <br>
+따라서, 이를 좀 더 좋게 tuning해보면(fine-tuning), <br>
+re.findall('^From (\S+@\S+)', x) 와 같이 <br>
+findall을 통해 line을 찾을 때는 좀 더 자세하게 찾고 <br>
+찾은 line에서 괄호(())를 통해 특정부분만 추출하는 것이 가능하다. <br>
+<br>
+이메일 주소에서 @의 뒷부분만 추출하고 싶을 때는 <br>
+lin = 'From emailaddress@uct.ac.za Sat Jan 5 09:14:16 2018' <br>
+findadll('^From .*@([^ ]*)', lin) <br>
+와 같이 작성하면 된다. 이는 위를 참고했을 때, <br>
+```html
+^From      'From'으로 시작하고
+           스페이스가 하나 있고
+.*         아무(any) 문자나 0번 또는 그 이상 반복되고
+@          '@'문자가 나오고
+[^ ]*      공백이 아닌 문자가 0번 또는 그 이상 반복되는
+```
+line을 찾아서 '@'문자 뒤의 '공백이 아닌 문자가 0번 또는 그 이상 반복되는'부분 만을 추출하는 표현식이라는 것을 알 수 있다.<br>
+

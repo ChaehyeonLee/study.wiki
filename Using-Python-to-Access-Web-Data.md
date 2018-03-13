@@ -105,7 +105,7 @@ mysock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 mysock.connect( ('data.pr4e.org', 80) )
 ```
 
-## Hypertext Transfer Protocol(HTTP)
+## 2. Hypertext Transfer Protocol(HTTP)
 HTTP는 브라우저가 인터넷을 통해 서버로 부터 web documents를 retrieve하기 위한 set of rules 이다. <br>
 python으로 socket을 통해 Host에 request를 보내고 response를 받는 코드는 아래와 같이 할 수 있다.
 ```python

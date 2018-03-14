@@ -127,3 +127,5 @@ mysock.close()
 ```
 
 # Programs that Surf the Web
+## 1. Unicode Characters and Strings
+

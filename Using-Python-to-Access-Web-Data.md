@@ -162,7 +162,22 @@ for line in fhand:
 ```
 
 ## 3. Parsing Web Pages
-Search engine이 웹 페이지를 scrape하는 것을 "spidering the web" 또는 "web crawling"이라고 부른다.
+Search engine이 웹 페이지를 scrape하는 것을 "spidering the web" 또는 "web crawling"이라고 부른다.<br>
+<br>
 
-
-
+# Web Services and XML
+## 1. Data on Web
+Wire Protocol: Sending Data Across the "Net", What we send on the "wire" <br>
+ex) Python Dictionary -> Serialize -> "Wire Format(Serialization Format, 예를 들어 XML, JSON)" -> De-Serialize -> Java HashMap <br>
+<br>
+## 2. eXtensible Markup Language(XML)
+XML의 주목적은 share structured data. XML과 HTML은 SGML(Standard Generalized Markup Language)의 간소화된 subset에서 시작됨<br>
+```html
+XML Basics
+- Start Tag
+- End Tag
+- Text Content
+- Attribute
+- Self Closing Tag  => 예를 들어, <email hide="yes" />
+```
+## 3. XML Schema

@@ -128,4 +128,41 @@ mysock.close()
 
 # Programs that Surf the Web
 ## 1. Unicode Characters and Strings
+ASCII: American Standard Code for Information Interchange <br>
+ord()함수를 쓰면 아스키 코드 몇 번인지 알 수 있다. 예) ord('e')라고 사용하면 101를 리턴 <br>
+아스키코드는 각 문자를 7비트로 표현하므로 총 128개의 문자를 표현할 수 있다. <br>
+<br>
+유니코드(uni code)는 각 나라별 언어를 모두 표현하기 위해 나온 코드 체계로 멀티 바이트로 되어 있다. <br>
+기존의 7비트 또는 8비트 시스템과 멀티 바이트로 된 유니코드간의 호환성 및 변환을 위해 만들어진 가변 길이 문자 인코딩 방식으로 UTF-16(2 bytes, fixed length), UTF-32(4 bytes, fixed length), UTF-8(1-4 btes, variable length)이 있고, 이 중에서 UTF-8이 시스템간의 데이터 이동에 있어서는 best practice이다. <br>
+UTF-8은 ASCII를 overlap하기 때문에, string 을 읽다가 아스키 코드에 포함되지 않는 문자를 만나게 되면 자동적으로 utf-8으로 인코딩되어있는 것을 알 수 있다. <br>
+<br>
+python2에서 regular string과 unicode string은 서로 다르지만, python3에서는 모든 string은 내부적으로 unicode로 되어있다. <br>
+또한, python2에서 byte string과 regular string은 같고 unicode string은 이와 다르지만, python3에서는 regular string과 unicode string은 같지만 byte string은 이와 다르다. <br>
+<br>
+우리가 네트워크 소켓을 이용하여 데이터를 주고 받을 때는 bytes로 주고 받지만, python의 내부에서 string은 unicode로 되어있다. 따라서 통신을 할 때는 이 둘 간에 encoding과 decoding을 해주어야 한다. 소켓을 통해 데이터를 받는 아래 코드를 보면, <br>
+```python
+while True:
+    data = mysock.recv(512)
+    if ( len(data) < 1 ) :
+        break
+    mystring = data.decode()
+    print(mystring)
+```
+data는 socket을 통해 받은 bytes이고, mystring은 이를 decode한 unicode임을 생각할 수 있다. <br>
+반대로 socket을 통해 데이터를 보낼 때는 encoding을 해 주면 unicode가 bytes로 바뀌어 전송된다 <br>
+
+## 2. Retrieving Web Pages
+python에서는 socket work를 위한 library가 있다.
+```python
+import urllib.request, urllib.parse, urllib.error
+
+fhand = urllib.request.urlopen('http://data.pr4e.org/romeo.txt')
+for line in fhand:
+    print(line.decode().strip())
+```
+
+## 3. Parsing Web Pages
+Search engine이 웹 페이지를 scrape하는 것을 "spidering the web" 또는 "web crawling"이라고 부른다.
+
+
 

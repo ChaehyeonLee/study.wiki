@@ -181,3 +181,119 @@ XML Basics
 - Self Closing Tag  => 예를 들어, <email hide="yes" />
 ```
 ## 3. XML Schema
+To establish a contract as to what is valid XML <br>
+XML의 Validation을 확인하기 위해 XML Document와 XML Schema Contract를 비교한다. <br>
+World Wide Web Consortium(W3C)에서 만든 XML Schema의 이름은 XSD이다. <br>
+```html
+XSD Structure
+- xs: element
+- xs: sequence
+- xs: complexType
+
+XSD Constraints
+  예를 들어
+- minOccurs="0"
+- maxOccurs="10"
+이면 해당 태그가 최소 0번, 최대 10번 포함되어있음을 의미한다.
+
+XSD Data Types
+- xs:string
+- xs:date
+- xs:dateTime  => dateTime format의 예로는 2002-05-30T09:30:10Z
+- xs:decimal
+- xs:integer
+```
+<br>
+
+## 4. Parsing XML
+```python
+import xml.etree.ElementTree as ET
+data = '''<person>
+  <name>Chuck</name>
+  <phone type="intl">
+     +1 734 303 4456
+   </phone>
+   <email hide="yes"/>
+</person>'''
+
+tree = ET.fromstring(data)
+print('Name:',tree.find('name').text) #Name: Chuck가 프린트됨
+print('Attr:',tree.find('email').get('hide')) #Attr: yes가 프린트 됨
+```
+위의 코드를 보면, 우선 data = ''' ~ ''' 은 potentially multi-line string을 의미한다. <br>
+ET.fromstring(data) 함수는 인자로 들어온 XML data를 가지고 tree를 만들어서 반환한다. 그러나 만약 data에 syntax error가 있으면 실패한다.<br>
+<br>
+```python
+import xml.etree.ElementTree as ET
+input = '''<stuff>
+    <users>
+        <user x="2">
+            <id>001</id>
+            <name>Chuck</name>
+        </user>
+        <user x="7">
+            <id>009</id>
+            <name>Brent</name>
+        </user>
+    </users>
+</stuff>'''
+
+stuff = ET.fromstring(input)
+lst = stuff.findall('users/user')
+print('User count:', len(lst))
+for item in lst:
+    print('Name', item.find('name').text)
+    print('Id', item.find('id').text)
+    print('Attribute', item.get("x"))
+```
+위의 코드에서 stuff.findall('users/user')는 users태그밑의 user태그들을 모두 찾아 리스트로 반환한다. 이때 user태그들 또한 모두 tree구조로 되어있다.(즉, list of trees가 반환됨)<br>
+<br>
+
+# JSON and the REST Architecture
+## 1. JavaScript Object Notation(JSON)
+JSON represents data as nested 'lists' and 'dictionaries'
+```python
+import json
+data = '''{
+  "name" : "Chuck",
+  "phone" : {
+    "type" : "intl",
+    "number" : "+1 734 303 4456"
+   },
+   "email" : {
+     "hide" : "yes"
+   }
+}'''
+
+info = json.loads(data) # dictionary가 반환됨
+print('Name:',info["name"])
+print('Hide:',info["email"]["hide"])
+```
+JSON은 XML만큼 rich하진 않지만 그 simplicity덕분에 사용하기에는 훨씬 쉽다.<br>
+```python
+import json
+input = '''[
+  { "id" : "001",
+    "x" : "2",
+    "name" : "Chuck"
+  } ,
+  { "id" : "009",
+    "x" : "7",
+    "name" : "Chuck"
+  }
+]'''
+
+info = json.loads(input) #list가 반환됨
+print('User count:', len(info))
+for item in info:
+    print('Name', item['name'])
+    print('Id', item['id'])
+    print('Attribute', item['x'])
+```
+<br>
+
+## 2. Service Oriented Approach
+소프트웨어 시스템들, 어플리케이션들을 서로 연결하는 service-oriented approach는 organization들이 data를 공유하는 방법에 있어서 변화를 일으켰다. 이 접근법은 시스템 사이에 service layer를 추가하면서 기존의 data sharing 방법을 향상시켰다. 서로 다른 어플리케이션 사이에서의 data sharing은 그 format이 맞지 않을 수 있고, 따라서 이를 수정하고 변형시켜서 data를 받는 과정이 필요하다. 이는 시간이 걸리고 bottlenecks 과 overload로 이어질 수 있다. 따라서 Service Oriented Approach는 어플리케이션 사이에 service layer를 추가시키고, 이 service layer가 data를 common format으로 변형시켜 다른 어떤 곳에서든지 사용할 수 있게 한다. <br>
+New applications can be added to grow overall system architectures in the same way. The data in each application, is offered up as a service which any other application can consume. <br>
+<br>
+

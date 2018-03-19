@@ -26,5 +26,5 @@ Attribute (also column or field) - one of possibly many elements of data corresp
 
 데이터베이스는 lots of complexity를 가지고 있다. 이전에는 우리가 코드를 작성하면 이 complexity에 직접 이야기를 해야했지만, 그 사이에 database application을 만들고, 그 database application에 이야기를 하는 방식으로 좀 더 쉽게 원하는 작업을 할 수 있게되었다. (because the complexity could all be hidden in database application)<br>
 <br>
-SQL은 잘 정돈된 데이터들에 대해서 코드를 작성하기에 아주 좋은 방법이고, python은 unstructured rough data를 handle하는데 있어서 좋은 방법이다. 따라서, python+SQL은 아주 powerful하다.(Python cleans up the data. SQL is a great way to store and retrieve data.) <br>
+SQL은 잘 정돈된 데이터들에 대해서 코드를 작성하기에 아주 좋은 방법이고, python은 unstructured rough data를 handle하는데 있어서 좋은 방법이다. 따라서, Python+SQL은 아주 powerful하다.(Python cleans up the data. SQL is a great way to store and retrieve data.) <br>
 SQL은 4개의 basic fuctions가 있는데, Create, Read, Update, Delete(CRUD라고 부름)가 그 4개 이다. <br>

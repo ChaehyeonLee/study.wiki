@@ -28,3 +28,16 @@ Attribute (also column or field) - one of possibly many elements of data corresp
 <br>
 SQL은 잘 정돈된 데이터들에 대해서 코드를 작성하기에 아주 좋은 방법이고, python은 unstructured rough data를 handle하는데 있어서 좋은 방법이다. 따라서, Python+SQL은 아주 powerful하다.(Python cleans up the data. SQL is a great way to store and retrieve data.) <br>
 SQL은 4개의 basic fuctions가 있는데, Create, Read, Update, Delete(CRUD라고 부름)가 그 4개 이다. <br>
+<br>
+
+# Data Models and Relational SQL
+```html
+Primary key - generally an integer auto-increment field
+Logical key - What the outside world uses for lookup
+Foreign key - generally an integer key pointing to a row in another table
+              foreign key는 그 table이 다른 table의 primary key를 가리키는 key를 포함하는 column을 가질 때 사용한다.
+```
+Key Rules: <br>
+1. logical key를 primary key로 사용하지 말것
+2. Logical keys can and do change, albeit slowly
+3. Relationships that are based on matching string fields are less efficient than integers

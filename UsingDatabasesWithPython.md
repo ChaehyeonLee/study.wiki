@@ -57,5 +57,5 @@ JOIN은 select 연산의 일부로 하나 이상의 테이블을 연결한다. <
 Many-to-Many Relationship을 모델링할 때, 우리는 두 테이블 사이에 Junction Table이라는 connection을 위한 table을 추가해야한다.<br>
 Junction Table은 foreign keys로 이루어져 있고, 보통 separate primary key가 존재하지는 않는다. 연결할 tables의 primary keys의 combination을 primary key로 사용한다.<br>
 가끔 junction table에 조금의 추가 data를 넣기도 하는데, 이는 그 링크 자체의 role등 추가적인 정보를 나타내기 위한것이다.<br>
-connection을 위한 table을 추가함으로써, 우리는 many-to-many relationship을 두 개의 many-to-one relationship으로 분리할 수 있게된다.<br>
+connection을 위한 table을 추가함으로써, 우리는 many-to-many relationship을 many-to-one relationships로 분리할 수 있게된다.<br>
  

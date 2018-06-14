@@ -1,1 +1,41 @@
-# index
+## 1. Personal Computing vs Enterprise Computing  
+### [ Don't I just trust what Apple, Microsoft, and the other guys tell me?]  
+vendor들은 세 가지의 이유에서 업데이트를 한다
+ 1. feature enhancements
+ 2. bugs
+ 3. vulnerabilities - 중요; vendor들은 자신들의 products가 좀 더 안전했으면 하기 때문
+
+우리는 업데이트가 시스템에 부정적인 영향을 미치지 않는지를 알기 위해 기다려야한다.  
+Microsoft, Apple, Linux 등의 vendor들도 이전에 예상하지못한 issue들로 인해서 업데이트를 취소하고 되돌린적이 있다.  
+vendor들이 하는 "이 Operating System은 바이러스에 걸리지 않는다"는 등의 말에 속지 마라.  
+CVEs(Common Vulnerabilities and Exposures)은 vendors 또는 industry가, 어떤것들이 취약점으로 밝혀졌는지를 알려주기위해 만든 set of releases(즉, known vulnerabilities.)  
+좋은 system management는 the entirety of a system, the users of a system, how the system is used를 고려한다.  
+"It's up to YOU to decide what you need to do for your own systems, home or enterprise!"  
+
+### [ What is Personal Computing? ]  
+Personal or consumer computing is based off convenience NOT necessity.
+### [ What is Enterprise Computing? ]  
+Enterprise computing is based off of necessity NOT convenience.  
+Personal computing에서는 편리함에 focus가 되어있었고, cost등은 일반적으로 크게 고려되지 않는다.  
+그러나 Enterprise computing에서는 아래와 같은 것들이 고려되어야 한다.
+1. Reliability - How much does this device need supported?  
+참고: MTBF(Mean Time Between Failures;디지털 장비를 처음 사용할 때부터 그 수명이 다해 사용할 수 없게 될 때까지 걸리는 평균시간의 통계적인 값. 부품, 장치 혹은 컴퓨터시스템 등의 신뢰성(信賴性)을 나타낼 때에 사용하며 이것이 길수록 신뢰성이 높은 것으로 된다.)  
+2. Scalability - Do I have to buy more of this?
+3. Manageability - Can it integrate? Can I manage it?
+4. Cost - Can we afford not to do the 2 points above?  
+
+### [ What Roles are there in System Management? ]  
+System administration 안에는 다양한 영역이 있다.  
+Common tasks are understood by every system administrator to make their systems run effectively.
+
+### [ What is Going to Prepare Me for Practical System Management? ]  
+Knowledge of our systems
+1. System knowledge - RAM, CPU, processing power, how it integrates with the network 등
+2. How the user is using the system
+3. How the system runs - This dives into performance
+4. Security  
+
+System management는 매우 넓은 영역이기 때문에, if we are going to get ahead, constant learning is absolutely key.
+
+
+

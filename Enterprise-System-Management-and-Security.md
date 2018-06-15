@@ -50,6 +50,7 @@ Open wireless networks는 can't separate users이기 때문에 inherently insecu
   : 예를 들어, 우리 대학의 학생(part of the organization)이지만 our secure grading system에는 접근할 수 있어서는 안된다.  
   : Technology such as Firewalls, Access Control Lists(ACLs), Virtual Local Area Network(Virtual LAN or VLAN for short.)  
 3. Keep insiders in
-  : This is another area where we're trying to protect users in general.
-  : What we need to make sure is that any off stream device cannot affect the security of any downstream device.
+  : This is another area where we're trying to protect users in general.  
+  : What we need to make sure is that any off stream device cannot affect the security of any downstream device.  
+  : Technology such as Firewalls, Access Control Lists(ACLs), Virtual Local Area Network(Virtual LAN or VLAN for short.)  
   : Keep in mind that security is only as good as the upstream devices - meaning if a firewall is compromised, doesn't matter if you have these technologies or not.

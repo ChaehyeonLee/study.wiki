@@ -53,4 +53,6 @@ Open wireless networks는 can't separate users이기 때문에 inherently insecu
   : This is another area where we're trying to protect users in general.  
   : What we need to make sure is that any off stream device cannot affect the security of any downstream device.  
   : Technology such as Firewalls, Access Control Lists(ACLs), Virtual Local Area Network(Virtual LAN or VLAN for short.)  
-  : Keep in mind that security is only as good as the upstream devices - meaning if a firewall is compromised, doesn't matter if you have these technologies or not.
+  : Keep in mind that security is only as good as the upstream devices - meaning if a firewall is compromised, doesn't matter if you have these technologies or not.  
+
+### [ Addressing ]

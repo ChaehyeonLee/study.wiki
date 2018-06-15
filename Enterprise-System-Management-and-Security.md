@@ -37,5 +37,19 @@ Knowledge of our systems
 
 System management는 매우 넓은 영역이기 때문에, if we are going to get ahead, constant learning is absolutely key.
 
-
-
+## 2. An introduction to networking  
+### [ Why Do We Need to Learn Networking? ] 
+항상 연결되어있어야하고 fail해서는 안되는 시스템은 wireless를 사용할 수 없다. wireless는 간섭을 받을 수 있다.
+Open wireless networks는 can't separate users이기 때문에 inherently insecure.  
+3 primary security considerations need analysis are following 1, 2, 3
+1. Keep outsiders out  
+  : Those people who don't belong somewhere should be kept out.  
+  : Technology such as Firewalls, Access Control Lists(ACLs), Virtual Local Area Network(Virtual LAN or VLAN for short.)  
+2. Keep insiders out
+  : Even though they are a part of the organization, we still have the system segmented all from each other.  
+  : 예를 들어, 우리 대학의 학생(part of the organization)이지만 our secure grading system에는 접근할 수 있어서는 안된다.  
+  : Technology such as Firewalls, Access Control Lists(ACLs), Virtual Local Area Network(Virtual LAN or VLAN for short.)  
+3. Keep insiders in
+  : This is another area where we're trying to protect users in general.
+  : What we need to make sure is that any off stream device cannot affect the security of any downstream device.
+  : Keep in mind that security is only as good as the upstream devices - meaning if a firewall is compromised, doesn't matter if you have these technologies or not.

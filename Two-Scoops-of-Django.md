@@ -18,4 +18,4 @@ PEP 8에서는 다음과 같은 코딩 관례들을 다루고 있다.
  - 들여쓰기에는 스페이스를 네 칸 이용한다
  - 최상위 함수와 클래스 선언 사이를 구분 짓기 위해 두 줄을 띄운다
  - 클래스 안에서 메서드들을 나누기 위해 한 줄을 띄운다
-이미 PEP 8이 아닌 다른 관례를 따르고 있는 기존 장고 프로젝트에 참여중이라면 그냥 기존 관례를 따르도록 하고, 기존 관례를 따를지 기존 관례를 깰지에 대한 고민에 관해서는 PEP8의 "A Foolish Consistency is the Hobgoblin of Little Minds"를 참고. http://wscoops.co/hobgoblin-of-little-minds
+이미 PEP 8이 아닌 다른 관례를 따르고 있는 기존 장고 프로젝트에 참여중이라면 그냥 기존 관례를 따르도록 하고, 기존 관례를 따를지 기존 관례를 깰지에 대한 고민에 관해서는 PEP8의 "A Foolish Consistency is the Hobgoblin of Little Minds"를 참고. http://2scoops.co/hobgoblin-of-little-minds

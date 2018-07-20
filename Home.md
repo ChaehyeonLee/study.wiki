@@ -7,4 +7,4 @@
 - [vi 편집기 단축키](https://github.com/ChaehyeonLee/study/wiki/vi-%ED%8E%B8%EC%A7%91%EA%B8%B0-%EB%8B%A8%EC%B6%95%ED%82%A4)
 - [Books](https://github.com/ChaehyeonLee/study/wiki/Books)
 - [Computer Security and Systems Management](https://github.com/ChaehyeonLee/study/wiki/Computer-Security-and-Systems-Management)
-- [Chrome Extensions]()
+- [Chrome Extensions](https://github.com/ChaehyeonLee/study/wiki/Chrome-Extensions)

@@ -56,3 +56,15 @@ Open wireless networks는 can't separate users이기 때문에 inherently insecu
   : Keep in mind that security is only as good as the upstream devices - meaning if a firewall is compromised, doesn't matter if you have these technologies or not.  
 
 ### [ Addressing ]
+편지를 보낸다고 가정했을때, 우리는 unique한 sending address와 receiving address가 필요하다.  
+every different hosts need unique address  
+address에는 physical(MAC;Media Access Control) address와 logical address가 있다.  
+MAC address
+  - globally unique identifier
+  - 48-BIT, 12hex(예를들어, 00-09-5B-36-C2-93)
+  - first 6 character은(위의 예에서 00-09-5B) unique to the manufacturer(IEEE에서 부여받은 것)
+  - last 6 character은 그 network board에 assign된 unique한  숫자.  
+physical address는 network interface에 hardwired되어있고, logical address는 우리가 assign할 수 있기 때문에, 우리가 사용할 때는 physical address가 아니라 logical address를 이용한다.  
+IP(Internet Protocol)을 사용한다면 IP address를 assign할 수 있고, IPX(Internetwork Packet Exchange)를 사용한다면 IPX address를 assign할 수 있다.  
+The network deals with the MAC address only. 따라서 우리는 IP address를 MAC address로 resolves해줄 시스템을 필요로 하고, IP network에서는 이를 ARP(Address Resolution Protocol)를 이용해서 한다. 그 과정은 다음과 같다.  
+네트워크환경에서 임의의 호스트가 다른 호스트에게 데이터를 전송하기 위해서는 수신하는 호스트의 IP address와 MAC address를 모두 알아야함 -> 수신 호스트의 MAC address는 송신 호스트의 내부 정보로는 알 수 없음 -> 수신 호스트의 IP address를 이용하여 수신 호스트의 MAC address를 얻어야함 -> ARP를 이용해 모든 hosts에게 해당 IP주소를 가진 host가 자신의 MAC address를 보내라고 broadcast -> 해당 host가 자신의 MAC address를 돌려 보내면 우리는 해당 IP address의 MAC address를 알 수 있게 되는 것.  

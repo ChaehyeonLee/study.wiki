@@ -73,3 +73,5 @@ The network deals with the MAC address only. 따라서 우리는 IP address를 M
   3. 수신 호스트의 IP address를 이용하여 수신 호스트의 MAC address를 얻어야함
   4. ARP를 이용해 모든 hosts에게 해당 IP주소를 가진 host가 자신의 MAC address를 보내라고 broadcast
   5. 해당 host가 자신의 MAC address를 돌려 보내면 우리는 해당 IP address의 MAC address를 알 수 있게 되는 것.  
+
+### [ Subnetting ]

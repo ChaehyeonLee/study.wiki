@@ -75,3 +75,7 @@ The network deals with the MAC address only. 따라서 우리는 IP address를 M
   5. 해당 host가 자신의 MAC address를 돌려 보내면 우리는 해당 IP address의 MAC address를 알 수 있게 되는 것.  
 
 ### [ Subnetting ]
+예를 들어,  
+192.168.3.55/24 에서 24는 subnet mask를 가리킨다.  
+255.255.255.0를 2진법으로 나타내면 11111111.11111111.11111111.00000000 이고, 여기서 1은 총 24개로 위의 192.168.3.55/24의 24가 이를 의미한다.  
+router는 network를 찾아내기 위해 IP address와 subnet mask를 논리적 AND 연산을 한다.  

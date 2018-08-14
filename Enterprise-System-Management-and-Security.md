@@ -86,3 +86,4 @@ router는 network를 찾아내기 위해 IP address와 subnet mask를 논리적 
 192.168.3.0으로 network를 알아낼 수 있다.
 
 ### [ Network Addressing and Subnetting Explained from Cisco ]
+networks에는 A부터 E까지 5개의 classes가 있다. 이 문서에서는 Class A, B, C에 대해서만 다룰 것이다.(Class D와 E는 reserved이고 이 문서가 다루고자하는 범위에서 벗어나기 때문)

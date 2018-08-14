@@ -79,3 +79,10 @@ The network deals with the MAC address only. 따라서 우리는 IP address를 M
 192.168.3.55/24 에서 24는 subnet mask를 가리킨다.  
 255.255.255.0를 2진법으로 나타내면 11111111.11111111.11111111.00000000 이고, 여기서 1은 총 24개로 위의 192.168.3.55/24의 24가 이를 의미한다.  
 router는 network를 찾아내기 위해 IP address와 subnet mask를 논리적 AND 연산을 한다.  
+즉,  
+11000000.10101000.00000011.00110111과  
+11111111.11111111.11111111.00000000을 AND하면  
+11000000.10101000.00000011.00000000이 되므로  
+192.168.3.0으로 network를 알아낼 수 있다.
+
+### [ Network Addressing and Subnetting Explained from Cisco ]

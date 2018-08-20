@@ -1,7 +1,9 @@
-[ PyCon2018 Tutorial - 청와대 국민청원 데이터로 파이썬 자연어처리 입문하기 ]
+# PyCon2018 Tutorial - 청와대 국민청원 데이터로 파이썬 자연어처리 입문하기 
 
-청와대 국민청원 데이터로 파이썬 자연어처리 입문하기 코드: https://github.com/corazzon/petitionWrangling
-크롤링 코드:  https://github.com/akngs/petitions
+청와대 국민청원 데이터로 파이썬 자연어처리 입문하기 코드: https://github.com/corazzon/petitionWrangling  
+크롤링 코드:  https://github.com/akngs/petitions  
+
+***
 
 soynlp -> 작년 파이콘에서 소개된 파이썬으로 된 자연어처리 도구, 계속 업데이트 중, 명사추출기도 계속 보완될 예정
 konlpy -> c++, java로 만들어진 자연어 처리 도구를 파이썬으로 쓸 수 있도록 인터페이스를 만들어 둔 것, 환경설정이 까다로움(Java 버전 또는 JPype 등의 이유로)

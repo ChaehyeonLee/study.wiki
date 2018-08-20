@@ -8,3 +8,4 @@
 - [Books](https://github.com/ChaehyeonLee/study/wiki/Books)
 - [Computer Security and Systems Management](https://github.com/ChaehyeonLee/study/wiki/Computer-Security-and-Systems-Management)
 - [Chrome Extensions](https://github.com/ChaehyeonLee/study/wiki/Chrome-Extensions)
+- [청와대 국민청원 데이터로 파이썬 자연어처리 입문하기]()

@@ -1,1 +1,1 @@
-## [1. Introduction to Recommender Systems: Non-Personalized and Content-Based]()
+## [1. Introduction to Recommender Systems: Non-Personalized and Content-Based](https://github.com/ChaehyeonLee/study/wiki/1.-Introduction-to-Recommender-Systems:-Non-Personalized-and-Content-Based)

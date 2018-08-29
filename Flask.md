@@ -1,6 +1,6 @@
 - AWS 계정 생성 후, Amazon Linux(프리티어 t2.micro)새로운 인스턴스 생성  
-- ```chmod 400 pem파일``` 명령으로 접근 권한 수정
-- ```ssh -i pem파일 ec2-user@ip주소``` 로 접속
+- ```chmod 400 pem파일_이름.pem``` 명령으로 접근 권한 수정
+- ```ssh -i pem파일_이름.pem ec2-user@ip주소``` 로 접속
 - 처음 접속시 ```sudo yum update```명령어로 기설치된 서비스 업데이트
 - ```sudo yum install python3-pip```으로 pip3 설치
 - ```sudo pip3 install virtualenv```명령어로 virtualenv설치
@@ -28,6 +28,7 @@ if __name__=='__main__':
 ```python run.py```명령어로 실행. (종료는 'Control+C')  
 
 - 실행 후, 해당 인스턴스의 5000번 포트로 접속하면, 위의 코드에 의해 'Hello SKT'라는 문장이 출력됨  
+- 'Control+C'로 종류 후 다음으로 넘어가보자.
 ***
 - 이제 간단한 echo server를 만들어보자.
 ```pyhon3

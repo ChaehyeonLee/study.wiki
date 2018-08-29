@@ -107,7 +107,7 @@ sys.path.insert(0, "/var/www/html/flaskproject/")에서 경로는  '/var/www/htm
 그리고 가장 중요한 부분은 가장 마지막 줄의 'from echo import app as application'이다. 여기서 echo는 아까 작성한 echo.py를 나타내는 것으로, 반드시 이름을 각자가 이전에 작성한 작성한 파일의 이름과 일치시켜야 한다.  
 ***
 - 이제, httpd.conf 파일을 수정해보자
-- 먼저, ```mod_wsgi-express module-config```명령어를 입력하고 output으로 나온 'LoadModule wsgi_module "~~경로~~"' 와 'WSGIPythonHome "~~경로~~"'의 두 줄을 복사해두자.
+- 먼저, ```mod_wsgi-express module-config```명령어를 입력하고 output으로 나온 'LoadModule wsgi_module "---경로---"' 와 'WSGIPythonHome "---경로---"'의 두 줄을 복사해두자.
 - 그리고 ```sudo vi /etc/httpd/conf/httpd.conf```명령어로 httpd.conf파일의 내용을 수정해보자.
 - httpd.conf 파일의 가장 아래쪽에 방금 복사해 두었던 두 줄을 붙여넣고, 그 아래에 'WSGISocketPrefix run/wsgi'도 추가하자.
 - 그리고 그 아래에  

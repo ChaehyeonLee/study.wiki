@@ -28,7 +28,7 @@ if __name__=='__main__':
 ```python run.py```명령어로 실행. (종료는 'Control+C')  
 
 - 실행 후, 해당 인스턴스의 5000번 포트로 접속하면, 위의 코드에 의해 'Hello SKT'라는 문장이 출력됨  
-- 'Control+C'로 종류 후 다음으로 넘어가보자.
+- 'Control+C'로 종료 후 다음으로 넘어가보자.
 ***
 - 이제 간단한 echo server를 만들어보자.
 ```pyhon3

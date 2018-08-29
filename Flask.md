@@ -70,8 +70,9 @@ if __name__ == "__main__":
 - 이제 Apache를 설치하고 Flask를 연동시켜보자.  
 - ```sudo yum install httpd```로 Apache 설치
 - ```sudo yum install python3-devel```
+- ```sudo yum install gcc gcc-c++ make -y```
+- ```sudo yum install httpd-devel```
 - ```pip3 install mod_wsgi```
-- ```sudo yum install gcc gcc-c++ make -y```#########
 ***
 - 이제, 위에서 간략하게 만든 echo.py(원하는 이름으로) 코드를 이용해보자.  
 위에서 작성한 echo.py의 코드는 아래와 같다.  

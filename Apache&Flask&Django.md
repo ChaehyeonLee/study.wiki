@@ -1,3 +1,5 @@
+-----수정중---------
+
 - AWS 계정 생성 후, Amazon Linux(프리티어 t2.micro)새로운 인스턴스 생성
 - ```chmod 400 pem파일_이름.pem``` 명령으로 접근 권한 수정
 - ```ssh -i pem파일_이름.pem ec2-user@ip주소``` 로 접속

@@ -1,0 +1,47 @@
+- AWS 계정 생성 후, Amazon Linux(프리티어 t2.micro)새로운 인스턴스 생성
+- ```chmod 400 pem파일_이름.pem``` 명령으로 접근 권한 수정
+- ```ssh -i pem파일_이름.pem ec2-user@ip주소``` 로 접속
+- 처음 접속시 ```sudo yum update```명령어로 기설치된 서비스 업데이트
+- ```sudo yum install python3-pip```으로 pip3 설치
+- ```sudo pip3 install virtualenv```명령어로 virtualenv설치
+- ```sudo yum install tree```
+- ```mkdir 프로젝트_폴더_이름``` 프로젝트 폴더 생성
+- ``cd 프로젝트_폴더_이름`` 프로젝트 폴더로 이동
+- ```chmod 711 /home/ec2-user``` 명령으로 해당 계정의 디렉토리에 일반 사용자 실행권한을 줌
+- ```sudo yum install httpd```로 Apache 설치
+- ```sudo yum install python3-devel```
+- ```sudo yum install gcc gcc-c++ make -y```
+- ```sudo yum install httpd-devel```
+- ```sudo pip3 install mod_wsgi```
+- ```virtualenv venv_flask_API```
+- ```. venv_flask_API/bin/activate```
+- ```python -V```
+- ```pip3 install Flask```
+- ```mkdir flask_API```
+- activate_this.py 경로 확인 후 코드에 추가
+- ```mod_wsgi-express module-config``` 후 두 줄 복사해두기
+- ```sudo vi /etc/httpd/conf/httpd.conf```
+- ```cd /etc/httpd/conf```로 이동후
+- ```sudo vi flask_API.conf```
+- ```sudo vi httpd.conf```
+- LogLevel debug, 복사해둔 두 줄 붙여넣기
+- ```sudo ln -sT ~/SKT /var/www/html/SKT```
+- conf.d폴더 아래에 flask_API.conf 폴더 생성 virtualhost 설정
+- ```deactivate```
+- ```virtualenv venv_django_API```
+- ```. venv_django_API/bin/activate```
+- ```sudo pip3 install django```
+- ```django-admin```
+- ```django-admin startproject django_API```
+- ```django_API.conf```작성
+- django settings.py 에서 allowed -> '*'
+- 인바운드 규칙 편집
+- python manage.py startapp echo
+- settings.py -> installed app에 추가
+- app폴더 안에서 urls.py 작성
+- views.py 작성
+- 최상위 urls.py에서 include 임포트하고
+- path('', include('echo.urls')),추가
+- manage.py와 같은 곳에 templates폴더 생성
+- templates 안에 앱 이름과 같은 폴더 생성하고 그 아래에 html 생성
+- settings.py 의 templates의 dir을 설정

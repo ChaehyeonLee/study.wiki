@@ -123,17 +123,116 @@ WSGIDaemonProcess, WSGIScriptAlias, <Directory, WSGIProcessGroup 뒤의 내용�
 - ```sudo pip3 install django```
 - ```python -m django --version```으로 장고 설치 확인 및 버전 확인  
 - ```django-admin startproject django_API```으로 장고 프로젝트 생성(django_API는 각자 원하는 이름으로 생성해도 됨)
+- startproject로 프로젝트를 만들면 /django_API/django_API/wsgi.py 경로에 wsgi.py 파일이 자동으로 생성된다. 해당 경로로 이동 후 ```pwd``` 명령어로 미리 경로를 복사해 두자.
+- ```cd /etc/httpd/conf.d```로 이동 후
+- ```sudo vi django_API.conf```로 편집기 열기(이름은 각자 원하는 이름으로해도 됨)
+- 
+```
+Listen 8080
+<VirtualHost *:8080>
+    WSGIScriptAlias / /home/ec2-user/SKT/django_API/django_API/wsgi.py
+    
+    <Directory /home/ec2-user/SKT/django_API/django_API>
+    <Files wsgi.py>
+        Require all granted
+    </Files>
+    </Directory>
 
------수정중---------
-- ```django_API.conf```작성
-- django settings.py 에서 allowed -> '*'
-- 인바운드 규칙 편집
-- python manage.py startapp echo
-- settings.py -> installed app에 추가
-- app폴더 안에서 urls.py 작성
-- views.py 작성
-- 최상위 urls.py에서 include 임포트하고
-- path('', include('echo.urls')),추가
-- manage.py와 같은 곳에 templates폴더 생성
-- templates 안에 앱 이름과 같은 폴더 생성하고 그 아래에 html 생성
-- settings.py 의 templates의 dir을 설정
+</VirtualHost>
+```
+- 'WSGIScriptAlias /' 뒤에 방금 복사해둔 wsgi.py 경로를 붙여넣기
+- '<Directory '뒤의 경로도 각자 경로에 맞춰 변경해주자.
+- '<Files wsgi.py>' 아래의 'Require all granted'는 'flask_API.conf'에서와 같이 'Order deny,allow'와'Allow from all'로 작성하게 되면 권한 오류가 발생하게 된다.
+- 저장하고 vi 편집기를 종료하자.
+
+***
+
+- /SKT/django_API/django_API 폴더로 이동하면 settings.py 파일이 있는데, ```vi settings.py```로 편집기를 실행해 'ALLOWED_HOSTS = []'를 'ALLOWED_HOSTS = ['*']'로 변경해 모두 허용으로 바꿔주자.
+- AWS의 EC2 Management Console에서 해당 인스턴스의 인바운드 규칙 편집을 통해 8080번 포트를 열어주자(각자 django_API.conf에서 작성했던 그 포트 번호를 허용하면 됨)
+- ```sudo apachectl restart```로 서버 재시작
+- 'ec2인스턴스의_ip주소:5000/' 접속하게 되면 테스트 페이지가 보일 것.
+
+***
+
+- /SKT/django_API/ 위치로 이동 후, ```python manage.py startapp echo```로 echo라는 이름의 앱을 시작해보자.(이름은 echo가 아니더라도, 각자 원하는 것으로)
+- ```vi settings.py```로 편집기를 연 후, 'INSTALLED_APPS= ['의 가장 마지막에 'echo.apps.EchoConfig'를 추가해주자. 이는 방금 'startapp'으로 만들어진 폴더 안의 apps.py 안에서 확인 할 수 있다. 각자 이름에 맞춰서 적어주자.(만약 startapp으로 hello라는 앱을 만들었으면, hello.apps.HelloConfig와 같은 이름이 될 것)  
+- /SKT/django_API/django_API/ 위치로 이동 후, ```vi urls.py```로 urls.py를 수정해보자. 
+- 'from django.urls import path, include' 와 같이 'include'를 추가로 임포트 해주고
+- urlpatterns = [에 path('', include('echo.urls')), 를 추가해 아래와 같이 수정해주자.
+```
+from django.contrib import admin
+from django.urls import path, include
+
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('echo.urls')),
+]
+```
+- 저장 후 편집기를 종료
+
+***
+
+- /SKT/django_API/echo/ 위치로 이동 후 ```vi views.py```로 views.py를 다음과 같이 작성해 보자
+```
+from django.shortcuts import render
+
+def echo(request):
+    query = request.GET.get('input')
+    message = "Django got input: {}".format(query)
+    template = "echo/django_home.html"
+    context = {
+        'message':message,
+    }
+    return render(request, template, context)
+```
+- 저장 후, 편집기를 종료하자
+
+***
+
+- /SKT/django_API/echo/ 위치에서 ```vi urls.py```로 urls.py를 
+ 다음과 같이 작성해 보자
+- 
+```
+from django.urls import path
+
+from .views import echo
+
+urlpatterns = [
+    path('', echo, name='echo'),
+]
+```
+- 저장 후, 편집기를 종료
+
+***
+
+- SKT/django_API/ 위치로 이동 후, ```mkdir templates```로 폴더 생성 이름은 templates로 할 것.
+- ```cd templates```로 이동 후, ```mkdir echo```로 좀 전에 만든 앱과 같은 이름의 폴더를 생성하고 ```cd echo```로 이동
+- ```vi django_home.html```로 편집기를 실행하고 아래와 같이 작성해보자.  
+```
+<!DOCTYPE html>
+<html>
+    <body>
+    {% if request.GET.input %}
+        <h1>{{message}}</h1>
+    {% else %}
+    <form method="get" action="{%url 'echo' %}">
+        <input name="input" value="{{request.GET.input}}">
+        <button type="submit">Submit</button>
+    </form>
+    {% endif %}
+    </body>
+</html>
+```
+- SKT/django_API/django_API/로 이동 후 ```vi settings.py```
+- 'TEMPLATES = [' 아래에  
+```'DIRS': [],``` 를 
+```
+'DIRS': [
+    os.path.join(BASE_DIR, 'templates')
+],
+```와 같이 수정하자.
+
+***
+
+- ```sudo apachectl restart```로 서버를 재시작해주고 ```ec2인스턴스의_ip주소:8080/?input='아무거나_텍스트'``` 또는 ```ec2인스턴스의_ip주소:8080/```으로 접속해서, 제대로 동작하는지 확인해보자.

@@ -151,7 +151,7 @@ Listen 8080
 - /SKT/django_API/django_API 폴더로 이동하면 settings.py 파일이 있는데, ```vi settings.py```로 편집기를 실행해 ```ALLOWED_HOSTS = []```를 ```ALLOWED_HOSTS = ['*']```로 변경해 모두 허용으로 바꿔주자.
 - AWS의 EC2 Management Console에서 해당 인스턴스의 인바운드 규칙 편집을 통해 8080번 포트를 열어주자(각자 django_API.conf에서 작성했던 그 포트 번호를 허용하면 됨)
 - ```sudo apachectl restart```로 서버 재시작
-- 이제, ```ec2인스턴스의_ip주소:5000/``` 접속하게 되면 테스트 페이지가 보일 것.
+- 이제, ```ec2인스턴스의_ip주소:8080/``` 접속하게 되면 테스트 페이지가 보일 것.
 
 ***
 

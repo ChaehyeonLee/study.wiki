@@ -71,7 +71,7 @@ from echo import app as application
 
 ***
 - 이제, httpd.conf 파일을 수정해보자
-- 먼저, mod_wsgi-express module-config명령어를 입력하고 output으로 나온 ```LoadModule wsgi_module "---경로---"``` 와 ```WSGIPythonHome "---경로---"```를 복사해두자.
+- 먼저, ```mod_wsgi-express module-config```명령어를 입력하고 output으로 나온 ```LoadModule wsgi_module "---경로---"``` 와 ```WSGIPythonHome "---경로---"```를 복사해두자.
 - 그리고 sudo vi /etc/httpd/conf/httpd.conf명령어로 httpd.conf파일의 내용을 수정해보자.
 - 우선, ```IncludeOptional conf.d/*.conf```이 적혀있는지 확인하자(기본적으로 가장 마지막 줄에 위치해 있음). 이는 이후에 ```/etc/httpd/conf.d``` 폴더 아래에 작성할 ```.conf``` 파일들을 포함시키기 위한 것.
 - httpd.conf 파일의 가장 아래쪽에 방금 복사해 두었던 두 줄을 붙여넣고, 그 아래에 ```WSGISocketPrefix run/wsgi```도 추가하자.

@@ -124,7 +124,13 @@ WSGIDaemonProcess, WSGIScriptAlias, <Directory, WSGIProcessGroup 뒤의 내용�
 - ```sudo pip3 install django```
 - ```python -m django --version```으로 장고 설치 확인 및 버전 확인  
 - ```django-admin startproject django_API```으로 장고 프로젝트 생성(django_API는 각자 원하는 이름으로 생성해도 됨)
-- startproject로 프로젝트를 만들면 /django_API/django_API/wsgi.py 경로에 wsgi.py 파일이 자동으로 생성된다. 해당 경로로 이동 후 ```pwd``` 명령어로 미리 경로를 복사해 두자.
+- startproject로 프로젝트를 만들면 /django_API/django_API/wsgi.py 경로에 wsgi.py 파일이 자동으로 생성된다. 해당 경로로 이동 후 wsgi.py파일에 
+```
+activate_this=os.path.expanduser("/home/ec2-user/SKT/venv_django_API/bin/activate_this.py")
+with open(activate_this) as f:
+    exec(f.read(), dict(__file__=activate_this))
+```
+를 추가한 후 저장하고, ```pwd``` 명령어로 미리 경로를 복사해 두자.
 - ```cd /etc/httpd/conf.d```로 이동 후
 - ```sudo vi django_API.conf```로 편집기 열기(이름은 각자 원하는 이름으로해도 됨)
 - 

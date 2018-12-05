@@ -7,3 +7,8 @@
 - [vi 편집기 단축키](https://github.com/ChaehyeonLee/study/wiki/vi-%ED%8E%B8%EC%A7%91%EA%B8%B0-%EB%8B%A8%EC%B6%95%ED%82%A4)
 - [Books](https://github.com/ChaehyeonLee/study/wiki/Books)
 - [Computer Security and Systems Management](https://github.com/ChaehyeonLee/study/wiki/Computer-Security-and-Systems-Management)
+- [Chrome Extensions](https://github.com/ChaehyeonLee/study/wiki/Chrome-Extensions)
+- [PyCon2018 Tutorial - 청와대 국민청원 데이터로 파이썬 자연어처리 입문하기](https://github.com/ChaehyeonLee/study/wiki/PyCon2018-Tutorial---%EC%B2%AD%EC%99%80%EB%8C%80-%EA%B5%AD%EB%AF%BC%EC%B2%AD%EC%9B%90-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%A1%9C-%ED%8C%8C%EC%9D%B4%EC%8D%AC-%EC%9E%90%EC%97%B0%EC%96%B4%EC%B2%98%EB%A6%AC-%EC%9E%85%EB%AC%B8%ED%95%98%EA%B8%B0)
+- [Recommender Systems](https://github.com/ChaehyeonLee/study/wiki/Recommender-Systems)
+- [Flask](https://github.com/ChaehyeonLee/study/wiki/Flask)
+- [Apache&Flask&Django](https://github.com/ChaehyeonLee/study/wiki/Apache&Flask&Django)

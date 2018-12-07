@@ -12,3 +12,4 @@
 - [Recommender Systems](https://github.com/ChaehyeonLee/study/wiki/Recommender-Systems)
 - [Flask](https://github.com/ChaehyeonLee/study/wiki/Flask)
 - [Apache&Flask&Django](https://github.com/ChaehyeonLee/study/wiki/Apache&Flask&Django)
+- [개념 정리](https://github.com/ChaehyeonLee/study/wiki/%EA%B0%9C%EB%85%90-%EC%A0%95%EB%A6%AC)

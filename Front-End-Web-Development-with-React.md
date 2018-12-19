@@ -41,7 +41,7 @@ Node.js has played a significant role in this shift of JavaScript from the brows
 - Node.js is built around an event-driven, non-blocking I/O model which makes it very efficient to run JavaScript programs on the desktop and synchronous JavaScript on the desktop.
 - At this moment, we will only talk about node's use as a JavaScript runtime
   - More on server-side use in a later course  
-
+<img src="https://github.com/ChaehyeonLee/study/blob/master/github_wiki_imgs/Node_Architecture.png" width="500">
 
 ## 4. Introduction to React
 ## 5. React Components

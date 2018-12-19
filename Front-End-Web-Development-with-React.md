@@ -32,6 +32,19 @@ for example,
 the information exchange between the server side and the client side is usually done using JSON as the format, and the server side supports a REST API endpoint.
 
 ## 3. Setting up your Development Environment: Git and Node
+JavaScrip which was designed as a scripting language for the browser, has seen deployment far beyond the browser.  
+Node.js has played a significant role in this shift of JavaScript from the browser to the desktop.  
+#### What is Node.js?
+- Node.js allows us to bring the power of JavaScript to the desktop.
+- Node. js is based on the JavaScript runtime engine that has been built for the Chrome browser.
+- Chrome V8 JavaScript engine has been ported from the browser to run on the desktop and support the execution of JavaScript programs on the desktop.
+- Node.js is built around an event-driven, non-blocking I/O model which makes it very efficient to run JavaScript programs on the desktop and synchronous JavaScript on the desktop.
+- At this moment, we will only talk about node's use as a JavaScript runtime
+  - More on server-side use in a later course
+
+
+
+
 ## 4. Introduction to React
 ## 5. React Components
 ## 6. Assignment 1:React Components

@@ -103,6 +103,86 @@ At the top layer, you have the Node.js and Standard Library which are all implem
   - and save it. An then you would immediately notice that the change that I made to my index.html is reflected into my browser.
   - this provides a very nice way of being able to observe in real time the changes that you make to your code being reflected into your browser.
 ## 4. Introduction to React
+#### 4.1. Why JavaScript Libraries/Frameworks?
+- The first thing that we need to realize is that when you complex manipulations of the DOM, especially by fetching data from a server and then update the DOM, it gets fairly complicated using tools like jQuery and plain Vanilla JavaScript. So, that is where the JavaScript libraries and frameworks shine.
+- Well defined application architecture:
+  - Model-View-Controller / Model-View-View Model / Model-View-Whatever
+    - For a full-fledged web application, we will need a structured way of approaching this, and so that is where software engineering paradigms like the Model-View-Controller, Model-View-ViewModel, help us to structure our web application.
+  - Binding of model and view: controllers, view models
+  - Flux architecture / Redux
+#### 4.2. Software Library
+- Collection of implementations of behavior with a well-defined interface by which the behavior is invoked.
+- Reuse of behavior
+- Modularity
+- e.g., jQuery
+#### 4. 3. Software Framework
+- Abstraction in which software provides generic functionality that can be selectively changed by additional user-written code
+- Universal, reusable environment that provides particular functionality as part of a larger software platform.
+- e.g., Angular, Ember, Backbone(Ember is the most opinionated among them, Backbone being the least opinionated among these frameworks, and Angular is in between the two.)
+#### 4.3. Library vs Framework
+- a library: is a collection of functions that make it easy for us to implement web applications. So, when you leverage a library for implementing web applications, your code is in charge and then simply calls upon the functions provided by the library in order to accomplish some repeated common behavior.
+- a framework: is a particular implementation of a web application where the framework provides generic functionality and your code fills in the details in order to customize that framework for accomplishing the specific application functionality that you want to implement. So, the framework, in this case, takes charge of the overall functionality of your application, and the framework, in turn, calls into your specific code that you implement in order to customize the behavior to accomplish the specific application functionality that you're trying to implement.
+
+#### 4.4. Framework
+- Hollywood Principle
+  - "Don't call us, we'll call you!"
+- Inversion of Control
+  - The framework takes control of how the application works and then the framework is the one that decides when and where to call your customized code in order to accomplish whatever needs to be done.
+- Imperative vs Declarative Programming
+  - In an imperative approach, the application designer clearly specifies how the work needs to be accomplished or how the application needs to be executed.
+  - Whereas, in the declarative approach, the application designer simply specifies what needs to be accomplished and leaves it up to the framework to decide how the work is going to be accomplished.
+
+#### 4.5. JavaScript Frameworks
+- Single Page Application
+  - Rich Internet Applications
+- MVC / MVVM / Model-View-Whatever
+  - Data binding, routing
+- Scalable, Reusable, Maintanable JS code
+- Test driven development
+
+#### 4.6. JavaScript Frameworks/Libraries
+- Angular
+- Ember
+- Backbone
+- React
+- Aurelia
+- Meteor
+- Polymer
+- Knockout
+- Vue
+- Mercury
+
+#### 4.7. What is React?
+- A JavaScript library for building user interfaces
+- React also states that it uses a declarative approach
+- React, indeed, is a component based approach.
+  - we encapsulate behaviors into small units called Components.
+- Technology stack agnostic
+  - React makes no assumptions about the entire technology stack that you're going to use for implementing your Web applications. 
+  - React plays well with any technology stack that you can use behind the seats. 
+  - React itself concentrates only on the user interface side of the story. and leaves it up to the application designer to decide how they want to implement the architecture and how they want your application to interact with the back-end server.
+
+#### 4.8. React Vocabulary
+- One-way data flow(especially in the context of the Flux Architecture)
+- JSX
+- Components
+- State
+- Props(a way of passing data between the various components)
+- Virtual DOM
+- Element(which is the smallest unit of building up a React application. A component being a collection of React elements.)
+- Flux/Redux(architectures)
+- Testing
+
+#### 4.9. Exercise(Getting Started with React)
+- just like 'npm', 'yarn' is yet another package manager that is very useful especially in the React world.
+- Install 'yarn'
+  - ```brew install yarn --without-node```
+- ```npx create-react-app confusion```
+- ```cd confusion```
+- ```yarn start```
+  - your React application will start up and be served using the built in server that is part of the 'create-react-app' ecosystem.
+
+
 ## 5. React Components
 ## 6. Assignment 1:React Components
 ## 7. Ideation

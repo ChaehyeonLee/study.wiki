@@ -182,6 +182,27 @@ At the top layer, you have the Node.js and Standard Library which are all implem
 - ```yarn start```
   - your React application will start up and be served using the built in server that is part of the 'create-react-app' ecosystem.
 
+#### 4.10. React Element
+- Smallest building blocks of React apps
+- Palin JS objects that are
+  - Cheap to create
+- Components are "made of" elements
+  - class App extends Component{ ... }
+  - 'Component' is some kind of ES6 class which you are extending to create the app class
+  - you can see ```import React, { Component } from 'react';``` at the first line of App.js file
+  - in App.js file, there is line like ```export default App;```. And, in index.js file, we import that App as ``` import App from './App'```
+  - Also, in index.js file, we can see the line  ```ReactDOM.render(<App />, document.getElementById('root'));```
+    - you can interpret the statement saying ReactDOM.render this particular thing(<App />), and then attach it to this DOM element in my index.html page.('root')
+  - And then, in the index.html file, you can see the line ```<div id="root"></div>```
+    - this is going to be replaced by what is rendered by index.js
+
+#### 4.11. Rendering to the DOM
+- how do we render the view to the DOM?
+- Rendered using ReactDOM. See indexjs
+  - ```ReactDOM.render(<App />, document.getElementById('root'));```
+- Where is it rendered? See index.html
+  - ```<div id="root"></div>
+  - Root DOM node
 
 ## 5. React Components
 ## 6. Assignment 1:React Components

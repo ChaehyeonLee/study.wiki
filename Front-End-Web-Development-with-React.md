@@ -34,7 +34,7 @@ the information exchange between the server side and the client side is usually 
 ## 3. Setting up your Development Environment: Git and Node
 JavaScrip which was designed as a scripting language for the browser, has seen deployment far beyond the browser.  
 Node.js has played a significant role in this shift of JavaScript from the browser to the desktop.  
-#### What is Node.js?
+#### 3.1. What is Node.js?
 - Node.js allows us to bring the power of JavaScript to the desktop.
 - Node. js is based on the JavaScript runtime engine that has been built for the Chrome browser.
 - Chrome V8 JavaScript engine has been ported from the browser to run on the desktop and support the execution of JavaScript programs on the desktop.
@@ -42,7 +42,66 @@ Node.js has played a significant role in this shift of JavaScript from the brows
 - At this moment, we will only talk about node's use as a JavaScript runtime
   - More on server-side use in a later course  
 <img src="https://github.com/ChaehyeonLee/study/blob/master/github_wiki_imgs/Node_Architecture.png" width="500">
+So in this, the Chrome V8 engine is at the bottom layer together with libuv forms the layer that interacts with the underlying computer system to support the execution of JavaScript programs  
+On top of it, we have Node Bindings which are also implemented in C++  
+At the top layer, you have the Node.js and Standard Library which are all implemented in JavaScript. and this is what enables us to write JavaScript Programs and run them on the desktop. 
 
+#### 3.2. Node.js Use Cases
+- Utilities written in JavaScript for web development:
+  - Bower, Grunt, Gulp, Yeoman etc.
+- Server-side Development
+  - Web server, Business logic, Database access
+
+#### 3.3. Node Package Manager(NPM)
+- NPM manages ecosystem of node modules/packages
+- When you install Node on your computer, NPM automatically gets installed
+- A package contains: JS files, pacakage.json(manifest)
+
+#### 3.4. package.json
+- The pacakage.json file serves as documentation for what all other packages that your project is dependent upon.
+  - for example, when you set up the lite-server for your project, that will be recorded in the package.json file.
+  - So that, subsequently, you can also make use of that package in the future.
+- It allows you to specify which specific version of a package that your project is dependent on.(using semantic versioning rules)
+  - So, even if the package that you depend on changes in the future, you may insist that you want the user to install only a specific version of the package for use within your node application.
+- It makes your builds reproducible, which means that when you share your code with others, then they can also do installation all the node modules.
+
+#### 3.5. Setting up Node.js and NPM
+- ```npm init``` this will enable you to configure your package.json file
+- we're goint to install node module called as lite-server. The lite-server will serve up the contents of this folder in a server that it starts up so that you can view the contents in a browser.
+- Given that we have an index.html file, if we sum up this folder then it will be a website and you can view the index.html in a browser.  
+```npm install lite-server --save-dev``` Because we also want to save the fact that our project is the lite-server, we will save this information in the package.json file. The '--save-dev' option specifies that this lite-server is used for development dependency for our project. If you are installing a node module on which your project is directly dependent on, then you would install it by simply saying '--save' option
+- When you finished the installation of lite-server, you can see the 'node_modules/' folder has been created. The files and folders in node_modules/ are just exist there because they are needed for the lite-server
+- Open and view the contents of the package.json file. You can find out that "devDependencies" : {"lite-server": "^2.4.0"} is there.("^2.4.0" means "at least version 2.4.0 or higher")
+- Why do we need this information here?
+  - Later, you will notice that when you store this on an online repository, you don't want to be storing everything in your node modules folder. We will only be storing information of all the files that 'we have created'. The node modules folder can always be recreated by typing 'npm install' at our command prompt and then based upon the devDependencies and dependencies that are listed in the package.json file, all the node modules that your project depends on will automatically be installed.
+  - You don't want the node_moudules/ folder or all the subfolder under it to be included in the commit. By writing '.gitignore' file, can exclude some folders or some files from our folder from being checked in into our Git repository. 
+- Let's make a couple of edits on 'package.json' so that we will be able to make use of the lite-server to serve up their content.
+  - In the option called "scripts", let's add in one more named "start". "start" is a command that npm supports, which enables you to specify a bunch of things that will be started. And after the "test", we are going to add in one more entry called "lite", which I will configure as "lite-server".
+```
+"scripts": {
+  "start": "npm run lite",
+  "test": "echo \"Error: no test specified\" && exit 1",
+  "lite": "lite-server"
+}, 
+```
+- Now, if I type ```npm start```, whatever that start is configured as in the package.json file. We specified that as "npm run lite" and the "lite" was specified as "lite-server". So, essentially, we are saying "start the lite-server"
+- Once I type 'npm start', it will start the lite-server and it'll serve up the contents of this folder.
+- Let's change index.html file to
+```
+<!DOCTYPE html>
+<html>
+    <head></head>
+
+    <body>
+        <h1>This is a Header</h1>
+        <p>This is a paragraph</p>
+        <p>This is a second paragraph</p>
+        <p>This is the third paragraph</p>
+    </body>
+</html>
+```
+  - and save it. An then you would immediately notice that the change that I made to my index.html is reflected into my browser.
+  - this provides a very nice way of being able to observe in real time the changes that you make to your code being reflected into your browser.
 ## 4. Introduction to React
 ## 5. React Components
 ## 6. Assignment 1:React Components

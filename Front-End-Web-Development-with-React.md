@@ -201,7 +201,7 @@ At the top layer, you have the Node.js and Standard Library which are all implem
 - Rendered using ReactDOM. See indexjs
   - ```ReactDOM.render(<App />, document.getElementById('root'));```
 - Where is it rendered? See index.html
-  - ```<div id="root"></div>
+  - ```<div id="root"></div>```
   - Root DOM node
 
 ## 5. React Components

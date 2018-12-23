@@ -204,6 +204,60 @@ At the top layer, you have the Node.js and Standard Library which are all implem
   - ```<div id="root"></div>```
   - Root DOM node
 
+#### 4.12. JSX
+- Symtactic extension to JavaScript
+  - which enables us to express react elements using HTML-like syntax.
+- Shorthand notation to represent JavaScript functions calls that evaluate to JavaScript objects.
+- Avoids artificial separation of rendering logic from other UI logic
+  - In other frameworks like angular, we separate out the template code from the JavaScript code, and in some way control the templates from within our JavaScript through various expressions and so on.
+  - In react, the two are combined together, so you would see a mixture of both the UI logic and the rendering logic written in single file as you saw in the app.js file earlier.
+- Many of the standard HTML tags have corresponding react components that are already defined, predefined react components. And hence, we are able to use them freely within our react code.
+
+#### 4.13. Embedding Expressions in JSX
+- Th fact that you are mixing UI logic with rendering logic means that you should be able to easily embed JavaScript-like expressions into your JSX code.
+  - And indeed, that is quite possible with JSX.
+
+#### 4.14. Exercise: Configuring your React Application
+- The JavaScript part of Bootstrap cannot be directly used together with React. Instead, what we would do in this exercise is configure our React application to used a Bootstrap-based package called as Reactstrap.
+  - What Reactstrap supplies is Bootstrap components re-implemented using React components.
+- To configure our React application to make use of Bootstrap classes, 
+- ```yarn add bootstrap@4.0.0```
+- ```yarn add reactstrap@5.0.0 react-popper@0.9.2```
+  - These two together will enable us to make use of React components based re-implementation of the various Bootstrap components.
+- To configure our React application to make use of Bootstrap, let's go and first open up the index.js file
+  - right before the ```import './index.css';```, write ```import 'bootstrap/dist/css/bootstrap.min.css'
+  - Note that I am importing Bootstrap fist and then the index.css later, So if I add my own customization CSS classes, that can override the default Bootstrap classes if required.
+- I'm going to go into the app.js file and then reconfigure my React application to make use of the Bootstrap component.
+  - import reactstrap, ```import { Navbar } from 'reactstrap'
+  - and, change inside ```<div className="App"> ... </div>``` to ```<Navbar dark color="primary"></Navbar>```
+  - So this immediately puts in the Navbar Reactstrap component into my React application.
+  - and then, add <div> and <Navbrand>
+```
+import React, { Component } from 'react';
+import logo from './logo.svg';
+import { Navbar, NavbarBrand } from 'reactstrap'
+import './App.css';
+
+class App extends Component {
+  render() {
+    return (
+      <div className="App">
+        <Navbar dark color="primary">
+          <div className="container">
+            <NavbarBrand href="/">Ristorante Con Fusion</NavbarBrand>
+          </div>
+        </Navbar>
+      </div>
+    );
+  }
+}
+
+export default App;
+
+```
+- Save it, and ```yarn start```
+- You now see the updated version of my React application
+
 ## 5. React Components
 ## 6. Assignment 1:React Components
 ## 7. Ideation

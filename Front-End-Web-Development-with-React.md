@@ -486,5 +486,212 @@ export default App;
 - Keys should be given to elements inside the array
   - Help identify which items have changed, are added or removed.
   - As you recall, react only modifies those parts of the DOM tree that need to be updated.
+
+#### 5.9. Exercise: React components Part2
+- As a first step in this exercise, I'm going to remove these dishes from 'this.state' then move it into a separate file, so that my code looks more cleaner and better organized.
+- Furthermore, I'm going to lift the state information up to the App component.
+- So, to do that, going to the 'src/' folder, I'm going to create a new subfolder in there named, 'shared/' subfolder
+- I'm going to use the 'shared/' subfolder to store all the information that is shared among various components in my React Application that I'm designing.
+- In shared/, I'm going to create a new file named 'dishes.js'. And paste all of the information about the dishes in the form of an array. And then export it from this dishes.js file
+- 'dishes.js' for example,
+```
+export const DISHES =
+    [
+        {
+        id: 0,
+        name:'Uthappizza',
+        image: 'assets/images/uthappizza.png',
+        category: 'mains',
+        label:'Hot',
+        price:'4.99',
+        description:'A unique combination of Indian Uthappam (pancake) and Italian pizza, topped with Cerignola olives, ripe vine cherry tomatoes, Vidalia onion, Guntur chillies and Buffalo Paneer.',
+        comments: [
+            {
+            id: 0,
+            rating: 5,
+            comment: "Imagine all the eatables, living in conFusion!",
+            author: "John Lemon",
+            date: "2012-10-16T17:57:28.556094Z"
+            },
+            {
+...
+```
+- Now, go into the App.js file and then, lift the state into the App.js file
+  - ```import { DISHES } from './shared/dishes';```
+  - and we need to define the state
+  - as you recall, in order to store the state, you need to define the state in the constructor of the class component.
+  - So, now my state information that contains all the dishes is lifted into the App.js file.
+  - And I can make this available to the menu component through props from the App.js
+  - and then make those dishes available as props to the Menu component.
+  - ```<Menu dishes={this.state.dishes} />```
+  - So, this way, the dishes that I have defined in the state for my App component is now made available as props to my Menu component.
+  - App.js
+```
+import React, { Component } from 'react';
+import logo from './logo.svg';
+import { Navbar, NavbarBrand } from 'reactstrap'
+import Menu from './components/MenuComponent';
+import './App.css';
+import { DISHES } from './shared/dishes';
+
+class App extends Component {
+
+  constructor(props) {
+    super(props);
+
+    this.state = {
+      dishes: DISHES
+    };
+  }
+
+  render() {
+    return (
+      <div>
+        <Navbar dark color="primary">
+          <div className="container">
+            <NavbarBrand href="/">Ristorante Con Fusion</NavbarBrand>
+          </div>
+        </Navbar>
+      <Menu dishes={this.state.dishes} />
+      </div>
+    );
+  }
+}
+
+export default App;
+```
+  - and then, in MenuComponent, change ```const menu = this.state.dishes.map((dish) => {``` to ```const menu = this.props.dishes.map((dish) => {```
+
+- Now, to render my dish information in a different way, let's use 'Card' object, instead of Media object form reactstrap.
+  - MenuComponent.js
+```
+import React, { Component } from 'react';
+import { Card, CardImg, CardImgOverlay, CardText, CardBody, CardTitle } from 'reactstrap';
+
+class Menu extends Component {
+    constructor(props) {
+        super(props);
+
+        this.state = {
+        }
+    }
+
+    render() {
+
+        const menu = this.props.dishes.map((dish) => {
+            return (
+                <div key={dish.id} className="col-12 col-md-5 m1">
+                    <Card>
+                        <CardImg width="100" src={dish.image} alt={dish.name} />
+                        <CardImgOverlay>
+                            <CardTitle>{dish.name}</CardTitle>
+                        </CardImgOverlay>
+                    </Card>
+                </div>
+            );
+        });
+
+        return (
+            <div className="container">
+                <div className="row">
+                    {menu}
+                </div>
+            </div>
+        );
+    }
+}
+
+export default Menu;
+```
+- Now, what I'm gong to do is, if I click on any one of these, I want to show the details of that particular dish down below here.
+- So, now, I need a way of responding to clicks on this.
+  - This is where we're going to use the onClick
+  - going back to my Menu component, in the state of Menu component, I'm going to introduce a new property called 'selectedDish: null' which I will assign as null initially.
+  - So, the selectedDish is null initially which means that I haven't selected any dish.
+  - Now, whenever I click on any one of these dishes, then I will make the dish information become equal to the selectedDish.
+  - To do that, let me go into the Card and then for that card, I'm going to introduce the onClick method.
+  - ```<Card onClick={() => this.onDishSelect(dish)}>```
+  - When I click on the Card, that Card information is passed into this method called onDishSelect.
+  - Also, when the dish is selected, I want to render the details of the dish. So I'm going to add renderDish(dish) { ... } method.
+  - MenuComponent.js
+```
+import React, { Component } from 'react';
+import { Card, CardImg, CardImgOverlay, CardText, CardBody, CardTitle } from 'reactstrap';
+
+class Menu extends Component {
+    constructor(props) {
+        super(props);
+
+        this.state = {
+            selectedDish: null
+        }
+    }
+
+    onDishSelect(dish) {
+        this.setState({ selectedDish: dish})
+    }
+
+    renderDish(dish){
+        if (dish != null) {
+            return(
+                <Card>
+                    <CardImg width="100" src={dish.image} alt={dish.name} />
+                    <CardBody>
+                        <CardTitle>{dish.name}</CardTitle>
+                        <CardText>{dish.description}</CardText>
+                    </CardBody>
+
+                </Card>
+            );
+        }
+        else {
+            return(
+                <div></div>
+            )
+        }
+    }
+
+    render() {
+
+        const menu = this.props.dishes.map((dish) => {
+            return (
+                <div key={dish.id} className="col-12 col-md-5 m1">
+                    <Card onClick={() => this.onDishSelect(dish)}>
+                        <CardImg width="100" src={dish.image} alt={dish.name} />
+                        <CardImgOverlay>
+                            <CardTitle>{dish.name}</CardTitle>
+                        </CardImgOverlay>
+                    </Card>
+                </div>
+            );
+        });
+
+        return (
+            <div className="container">
+                <div className="row">
+                    {menu}
+                </div>
+                <div className="row">
+                    {this.renderDish(this.state.selectedDish)}
+                </div>
+            </div>
+        );
+    }
+}
+
+export default Menu;
+```
+- In this exercise, we have seen several things.
+- We have seen how we can lift the state up to a higher level component 
+- and then pass the state information down to the child component using props.
+- We also saw how we can respond to events, in this case, the onClick event on any card in the UI,
+- and how we render the details of the dish using the card component from reactstrap
+
+#### 5.10. Lifecycle Methods Part 1
+
+
+
+
+
 ## 6. Assignment 1:React Components
 ## 7. Ideation

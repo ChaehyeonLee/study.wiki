@@ -687,11 +687,106 @@ export default Menu;
 - We also saw how we can respond to events, in this case, the onClick event on any card in the UI,
 - and how we render the details of the dish using the card component from reactstrap
 
-#### 5.10. Lifecycle Methods Part 1
+#### 5.10. React Component Lifecycle
+- Every Class Component has a life cycle associated with it.
+- Each React component, as in when it is required, will be created by React and then added into the DOM of your entire application.
+- So, every time a React component needs to be included into your applications view, then the component that hosts the specific part of the view will be created and added into the overall React component hierarchy.
+- So, a component passes through what we call as life cycle for the component.
+- Initially, the component doesn't exist. Then the component gets created and then once it is created, then it can be mounted into your React application at an appropriate point in the hierarchy of components.
+- Then it will exist at that point for a period of time and then subsequently, maybe you no longer require that view, and so at that point, the component can be removed from this hierarchy.
+- So, that will be an unmounting of the component.
+- creation-> mounting-> existing in the hierarchy(and updating if the view of the component needs to be updated)-> unmounting-> disappearing at that point
+- In every stage of this life cycle, React provides several life cycle hooks or life cycle methods that can be invoked to perform certain operations.
 
+#### 5.11. Mounting Lifecycle Methods
+- Called when an instance of a component is being created and inserted into the DOM:
+  - constructor()
+  - getDerivedStateFromProps()
+  - render()
+  - componentDidMount()
+- with the React 16.3, componentWillMount() method has been deprecated and you're no longer advised to use this method.
+- From 17.0 onward this method will be completely removed from React.
+- You can see these methods are actually called with using console.log(), like this. MenuComponent.js
+```
+import React, { Component } from 'react';
+import { Card, CardImg, CardImgOverlay, CardText, CardBody, CardTitle } from 'reactstrap';
 
+class Menu extends Component {
+    constructor(props) {
+        super(props);
 
+        this.state = {
+            selectedDish: null
+        }
+        console.log('Menu Component constructor is invoked');
+    }
 
+    componentDidMount() {
+        console.log('Menu Component componentDidMount is invoked');
+    }
 
+    onDishSelect(dish) {
+        this.setState({ selectedDish: dish})
+    }
+
+    renderDish(dish){
+        if (dish != null) {
+            return(
+                <Card>
+                    <CardImg width="100" src={dish.image} alt={dish.name} />
+                    <CardBody>
+                        <CardTitle>{dish.name}</CardTitle>
+                        <CardText>{dish.description}</CardText>
+                    </CardBody>
+
+                </Card>
+            );
+        }
+        else {
+            return(
+                <div></div>
+            )
+        }
+    }
+
+    render() {
+
+        const menu = this.props.dishes.map((dish) => {
+            return (
+                <div key={dish.id} className="col-12 col-md-5 m1">
+                    <Card onClick={() => this.onDishSelect(dish)}>
+                        <CardImg width="100" src={dish.image} alt={dish.name} />
+                        <CardImgOverlay>
+                            <CardTitle>{dish.name}</CardTitle>
+                        </CardImgOverlay>
+                    </Card>
+                </div>
+            );
+        });
+
+        console.log('Menu Component render is invoked');
+
+        return (
+            <div className="container">
+                <div className="row">
+                    {menu}
+                </div>
+                <div className="row">
+                    {this.renderDish(this.state.selectedDish)}
+                </div>
+            </div>
+        );
+    }
+}
+
+export default Menu;
+```
+#### 5.12. React Developer Tools(react-devtools)
+- https://github.com/facebook/react-devtools
+- This will be very useful as you're developing your React application.
+- Because when your React application gets created and rendered, you can easily watch various aspects of your React application including the DOM hierarchy, which will enable you to check for any errors.
 ## 6. Assignment 1:React Components
+- task1: to move the display of the selected dish into its own component
+- task2: to show the details of the dish using a Card component
+- task3: to show the list of comments about the selected dish as shown here.
 ## 7. Ideation

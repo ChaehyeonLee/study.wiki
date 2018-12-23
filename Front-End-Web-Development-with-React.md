@@ -231,7 +231,7 @@ At the top layer, you have the Node.js and Standard Library which are all implem
   - import reactstrap, ```import { Navbar } from 'reactstrap'
   - and, change inside ```<div className="App"> ... </div>``` to ```<Navbar dark color="primary"></Navbar>```
   - So this immediately puts in the Navbar Reactstrap component into my React application.
-  - and then, add <div> and <Navbrand>
+  - and then, add ```<div>``` and ```<Navbrand>```
 ```
 import React, { Component } from 'react';
 import logo from './logo.svg';
@@ -255,9 +255,236 @@ class App extends Component {
 export default App;
 
 ```
+
 - Save it, and ```yarn start```
 - You now see the updated version of my React application
 
+
+
 ## 5. React Components
+
+#### 5.1. React Components
+- We can look at a component as a unit that returns a group of React elements that together render it part of the screen.
+  - So, the components acts as a unit for gathering together a bunch of React elements with a common purpose.
+- Components enable you to split your UI into multiple independent, reusable pieces.
+  - So, components enable us to break down the entire UI into smaller reusable pieces.
+- Furthermore, you can easily control what a component renders by supplying inputs to the component.
+- Different kinds of components can be defined in React.
+
+#### 5.2. Component Conventions
+- When you define your own components and add them to React, you should always start the name of the component with a capital letter.
+  - This way, the React compiler recognizes that that should be mapped into a corresponding React.createElement(...)
+- Tags starting with lowercase letters are treated as DOM tags
+  - And then, this triggers React to use some of the Built-in components corresponding to these HTML tags within React.
+
+#### 5.3. Exercise: React Components Part1
+- download the Exercise Resources 'images.zip' and unzip it.
+- make 'assets/' folder under 'public/' and move 'images/' under 'assets/'
+- make 'components/' folder under 'src/'
+  - I will store all my React Components in this components folder
+  - just a convenient way of organizing your components into one single location.
+- within this components folder, let's create a new file and name this as 'MenuComponent.js'
+- in this 'MenuComponent.js', I'm going to add in my new component.
+- The basic structure for a component is  
+```
+import React, { Component } from 'react';
+
+class Menu extends Component {
+    constructor(props) {
+        super(props);
+    }
+
+    render() {
+        return (
+
+        );
+    }
+}
+
+export default Menu;
+```
+  - ```import React, { Component } from 'react';```: will allow me to create a React Component.
+  - ```class Menu extends Component { ... }```: create our new component here as a class component
+  - ```constructor(props) {  super(props);  }```: define he constructor and this constructor gets a parameter called props. and I need to supply this props to my super class, this is required whenever you define a class component. 
+  - ```render() { ... }```: any component in React, a class component should implement this method called render() which will return the corresponding view for this component.
+  - ```export default Menu;```: also, when you create the component, don't forget to export that component from this file, because we would need to import this component wherever we want to make use of it within our application.
+
+- let's decide, what we want to return from this component.(This Menu component is going to construct a list of dishes for my restaurant.)
+- I can make use of JavaScript variables( {menu} is the JavaScript variables in this code) inside, my JSX code.
+- The state stores properties related to this component that we can make use of.
+- 'dishes' property here which consists of 4 JavaScript objects and each JavaScript object has and id, name, image reference, category, label, price, description.
+- Now we are going to make use of these in order to construct our list of items in my menu here.
+- Also, note that the image field here refers to this assets/images. So, that is why we moved all the PNG files into that folder in our public/ folder.
+- ```const menu = this.state.dishes.map;```
+  - I'm going to iterate over all the items in my dishes array. So, that is where I use the JavaScript 'map' operator.
+  - I'm using an arrow function to define what is going to be returned by this map operator.
+  - So, this means that I will be iterating over every dish in the dishes array here. For every dish, I'm going to return a layout for the dish here.
+  - Whenever you construct a list of items in React, every item requires a key attribute to be specified for it. The key helps when React is rendering these items on the screen. The key helps React to recognize each one of these elements and while it is updating the screen, so the keys will enable it to identify each of those elements uniquely. 
+  - So, that's the reason why whenever you render a list of items, you always give a key properties to each of those items.
+
+- And in app.js, I'm going to ```import Menu from './components/MenuComponent';```
+- And add ```<Munu />``` below the '''</Navbar>'''
+  - Now, my Menu component will be rendered below the Navbar in my app
+
+- So now, you can see how I have subdivided my UI into two parts.
+  - There is this one Menu component.
+  - And then on top, you have the Navbar component,
+  - which is enclosed inside the app component.
+  - which is then rendered by the index.js file here as a single component.
+  - So, you can see how one component can be imported into another component and then made use of in the other component in order to construct the overall user interface.
+
+- Also, I am not going to be using any of these CSS classes(App.css) in my React applications. 
+  - Just remove all of them from my app.css
+  - Which also means that I go to 'app.js' and then change ```<div className="App">``` to ```<div>```
+
+- MenuComponent.js
+```
+import React, { Component } from 'react';
+import { Media } from 'reactstrap';
+
+class Menu extends Component {
+    constructor(props) {
+        super(props);
+
+        this.state = {
+            dishes: [
+                {
+                  id: 0,
+                  name:'Uthappizza',
+                  image: 'assets/images/uthappizza.png',
+                  category: 'mains',
+                  label:'Hot',
+                  price:'4.99',
+                  description:'A unique combination of Indian Uthappam (pancake) and Italian pizza, topped with Cerignola olives, ripe vine cherry tomatoes, Vidalia onion, Guntur chillies and Buffalo Paneer.'                        },
+               {
+                  id: 1,
+                  name:'Zucchipakoda',
+                  image: 'assets/images/zucchipakoda.png',
+                  category: 'appetizer',
+                  label:'',
+                  price:'1.99',
+                  description:'Deep fried Zucchini coated with mildly spiced Chickpea flour batter accompanied with a sweet-tangy tamarind sauce'                        },
+                  {
+                    id: 2,
+                    name:'Vadonut',
+                    image: 'assets/images/vadonut.png',
+                    category: 'appetizer',
+                    label:'New',
+                    price:'1.99',
+                    description:'A quintessential ConFusion experience, is it a vada or is it a donut?'                        },
+                 {
+                    id: 3,
+                    name:'ElaiCheese Cake',
+                    image: 'assets/images/elaicheesecake.png',
+                    category: 'dessert',
+                    label:'',
+                    price:'2.99',
+                    description:'A delectable, semi-sweet New York Style Cheese Cake, with Graham cracker crust and spiced with Indian cardamoms'                        }
+                 ],
+        };
+    }
+
+    render() {
+
+        const menu = this.state.dishes.map((dish) => {
+            return (
+                <div key={dish.id} className="col-12 mt-5">
+                    <Media tag="li">
+                        <Media left middle>
+                            <Media object src={dish.image} alt={dish.name} />
+                        </Media>
+                        <Media body className="ml-5">
+                            <Media heading>{dish.name}</Media>
+                            <p>{dish.description}</p>
+                        </Media>
+                    </Media>
+                </div>
+            );
+        });
+
+        return (
+            <div className="container">
+                <div className="row">
+                    <Media list>
+                        {menu}
+                    </Media>
+                </div>
+            </div>
+        );
+    }
+}
+
+export default Menu;
+```
+- App.js  
+```
+import React, { Component } from 'react';
+import logo from './logo.svg';
+import { Navbar, NavbarBrand } from 'reactstrap'
+import Menu from './components/MenuComponent';
+import './App.css';
+
+class App extends Component {
+  render() {
+    return (
+      <div>
+        <Navbar dark color="primary">
+          <div className="container">
+            <NavbarBrand href="/">Ristorante Con Fusion</NavbarBrand>
+          </div>
+        </Navbar>
+        <Menu />
+      </div>
+    );
+  }
+}
+
+export default App;
+
+```
+- In this exercise, we have seen how easy it is for us to add our own component into our React application and then construct the UI off the component using several other React elements and several other components that we imported from Reactstrap and then laid out content on the screen.
+- We have also seen how we can make use of the state of a component to store some data and then make use of that when we construct the UI for the component as we have seen in this exercise.
+
+#### 5.4. State
+- Each component can store its own local information in its "state"
+  - Private and fully controlled by the component
+  - Can be passed to it's children through the use of 'props'
+- In react, only class components can have local state
+  - So, if in a particular component you need to store the state, you need to implement that component as a class component.
+- The state information is usually in the constructor of the class component.
+  - So, when you declare the constructor, you would initialize a variable called 'this.state' which is a JavaScript object which contains all the state for this component.
+- If you need to update the state of a component, you cannot directly go and update the state by changing the property values.
+  - Instead, any update to a state of the component has to be done through the use of that 'this.setState' method.
+  - Never change the state by doing something like this ```this.state.selectedDish = dish;```
+
+#### 5.5. Props
+- JSX attributes are passed into a component as a single object
+  - Available in the component as "props"
+  - Can pass in multiple attributes
+  - Cannot modify props within the component
+- Examples:
+  - <Menu dishes={this.state.dishes} />
+    - Here the dishes are available as props within the Menu Component and can be accessed as this.props.dishes
+  - <Dishdetail dish = {this.state.dish} comments={this.state.comments} />
+    - Here dish is available as props within the Dishdetail Component and can be accessed as this.props.dish, and comments as this.props.comments
+
+#### 5.6. Handling Events
+- Handling events is similar to the way you handle events on DOM elements:
+  - Use camelCase to specify events
+  - Pass function as the event handler
+- Example:
+  - <Card onClick={() => this.onDishSelect(dish)}>
+  - if you don't have any parameters or data to be passed back to the event handler. then you can simply say this.onDishSelct instead of defining it as the arrow function.
+
+#### 5.7. Lifting State Up
+- For example, if several components have a shared state and any change to the state needs to be automatically seen by all these components, then it is better to move the state to a common ancestor of all these components, and ensure that any state changes will be sent back up to that common ancestor.
+- Changes to data in one component needs to be reflected to another component and this is where by lifting the state up makes it more convenient for you to handle this.
+
+#### 5.8. Lists and Keys
+- Lists are handled similar to JavaScript
+- for example, if you have an array, and you want to iterate over all the items in the array and then convert it into a list, you can easily do that using the map (JavaScript function).
+- Keys should be given to elements inside the array
+  - Help identify which items have changed, are added or removed.
+  - As you recall, react only modifies those parts of the DOM tree that need to be updated.
 ## 6. Assignment 1:React Components
 ## 7. Ideation

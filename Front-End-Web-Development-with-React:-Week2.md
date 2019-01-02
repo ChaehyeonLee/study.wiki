@@ -193,7 +193,24 @@ import { Card, CardImg, CardText, CardBody, CardTitle } from 'reactstrap';
 
 export default DishDetail;
 ```
-## React Router
+## 2. React Router
+#### 2.1. Virtual DOM
+- Browser DOM is a browser object
+  - When you render something in your web page, the Browser DOM is built up, and so any changes that you want to make to your web page will be effected when you make changes to the Browser DOM.
+- Virtual DOM is a React object
+  - A lightweight representation of the Browser DOM
+  - In-memory tree data structure of plain JS objects
+    - Manipulations extremely fast compared to modifying the browser DOM
+    - When you change anything in the Browser DOM, you need to go and re-render the web page allover again
+    - Any changes are reflected at the Virtual DOM first. And then, after that, we will see how the Browser DOM gets manipulated.
+  - Created completely from scratch on every setState
+
+#### 2.2. Virtual DOM Diffing and Re-rendering
+- Not all components make it affected by changes to the state of your application.
+
+
+
+
 ## Single Page Application
 ## Assignment 2: React Router and Single Page Applications
 ## UI Design and Prototyping

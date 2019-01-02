@@ -27,6 +27,172 @@
 - Provide the data to the presentational components
 - Maintain state and communicate with data sources
 
+#### 1.4. React Component Lifecycle
+- React Component goes through the following lifecycle stages:
+  - Mounting
+  - Updating
+  - Unmounting
+- Several lifecycle methods available in each stage
+
+#### 1.5. Updating Lifecycle Methods
+- Called when a component is being **re-rendered**
+  - Can be caused by **changes to props or state**
+  - getDerivedStateFrom Props()
+  - shouldComponentUpdate()
+  - render()
+  - getSnapshotBeforeUpdate()
+    - for example, when you have scrollbar in a component and you are scrolling, and you want to remember the position of the scroll at the point so that when the component re-renders then you will retain that scrolling position.
+  - componentDidUpdate()
+- Two methods that are now **deprecated** starting with React Version 16.3:
+  - componentWillReceiveProps() and componentWillUpdate()
+- If we include "console.log("~~~Text~~~");" to each lifecycle method, we can see the order of them
+```
+MenuComponent.js:5 Menu Component constructor invoked
+MenuComponent.js:14 Menu Component render invoked
+DishdetailComponent.js:67 Dishdetail Component render invoked
+MenuComponent.js:10 Menu Component componentDidMount invoked
+DishdetailComponent.js:10 Dishdetail Component componentDidMount invoked
+```
+  - Now you are wondering why the Menu Component's componentDidMount was called after the DishDetail Component render was invoked
+  - This was invoked because we had included the DishDetail component into the Menu component's render method. So the Dish Detail Component has to be created and then its render method has to be invoked. And then at that point, the Menu component finishes mounting into the DOM.
+- Now, let's click on one of the items in the menu,
+```
+MenuComponent.js:14 Menu Component render invoked
+DishdetailComponent.js:67 Dishdetail Component render invoked
+DishdetailComponent.js:14 Dishdetail Component componentDidUpdate invoked
+```
+  - Earlier, the DishDetail component was attached, but the DishDetail component was not rendering anything, it was rendering an empty dev.
+  - But when we selected a dish, that selected dish gets rendered in to the view there
+  - One more time, let me click on another item, and then you would see that the sequence is still maintained.
+
+#### 1.6. Class Components
+- Extend React.Component to get class components
+- Need to implement the render() method that returns the view
+- Can have local state
+- Lifecycle hooks
+- But if your component is very **simple** and doesn't require this much of elaborate implementation, there's a much simpler way of implementing React Components. It's called as **Functional Components.**
+
+#### 1.7. Functional Components
+- Simplest way to define React components
+- JavaScript function that returns a React element, or a collection of React elements that define the view
+- **Simply receives a "props" object as a parameter**
+- **Cannot have local state or access lifecycle hooks**
+- Now, let's change our MenuComponent.js and DishdetailComponent.js into Functional Components
+- MenuComponents.js
+```
+import React from 'react';
+import { Card, CardImg, CardImgOverlay, CardTitle } from 'reactstrap';
+
+    function RenderMenuItem({ dish, onClick}) {
+        return (
+            <Card onClick={() => onClick(dish.id)}>
+                <CardImg width="100" src={dish.image} alt={dish.name} />
+                <CardImgOverlay>
+                    <CardTitle>{dish.name}</CardTitle>
+                </CardImgOverlay>
+            </Card>
+        );
+    }
+
+    const Menu = (props) => {
+        const menu = props.dishes.map((dish) => {
+            return (
+                <div key={dish.id} className="col-12 col-md-5 m-1">
+                    <RenderMenuItem dish={dish} onClick={props.onClick} />
+                </div>
+            );
+        });
+
+        return (
+            <div className="container">
+                <div className="row">
+                    {menu}
+                </div>
+            </div>
+        );
+    }
+
+
+export default Menu;
+```
+- DishdetailComponent.js
+```
+import React from 'react';
+import { Card, CardImg, CardText, CardBody, CardTitle } from 'reactstrap';
+
+    function RenderDish({dish}) {
+        return(
+            <div className="col-12 col-md-5 m-1">
+                <Card>
+                    <CardImg width="100" src={dish.image} alt={dish.name} />
+                    <CardBody>
+                        <CardTitle>{dish.name}</CardTitle>
+                        <CardText>{dish.description}</CardText>
+                    </CardBody>
+                </Card>
+            </div>
+        );
+    }
+
+    function RenderComments({comments}){
+        if (comments != null){
+            let comms = comments.map((comm, i) => {
+                let date = new Intl.DateTimeFormat('en-US', {
+                    year:'numeric',
+                    month: 'short',
+                    day: '2-digit'
+                }).format(new Date(Date.parse(comm.date)))
+                
+                return (
+                        <ul key={comm.id} className="list-unstyled">
+                            <li className="comment">{comm.comment}</li>
+                            <li className="author">-- {comm.author}, {date}</li>
+                        </ul>
+                    );
+                })
+            
+            
+            return (
+                <div className="col-12 col-md-5 m-1">
+                    <h4>Comments</h4>
+                    <div>{comms}</div>
+                </div>
+                
+            );
+        }
+        else {
+            return(
+                <div></div>
+            )
+        }
+    }
+
+
+    const DishDetail = (props) => {
+
+        console.log('Dishdetail Component render invoked');
+
+        if (props.dish != null) {
+            return (
+                <div className="container">
+                    <div className="row">
+                        <RenderDish dish={props.dish} />
+                        <RenderComments comments={props.dish.comments} />
+                    </div>
+                </div>
+                
+            );
+        } else {
+            return (
+                <div></div>
+            );
+        }
+
+        
+    }
+
+export default DishDetail;
+```
 ## React Router
 ## Single Page Application
 ## Assignment 2: React Router and Single Page Applications

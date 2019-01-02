@@ -251,8 +251,189 @@ ReactDOM.render(<App />, document.getElementById('root'));
 // Learn more about service workers: http://bit.ly/CRA-PWA
 serviceWorker.unregister();
 ```
+- Now, we will add in a header component and footer component. The reason for adding a header and footer component is, so that all our pages in our application get the same header and footer.
+- I'm going to move the Navbar from MainComponent into the header.
+- HeaderComponent.js
+```
+import React, { Component } from 'react';
+import { Navbar, NavbarBrand, Jumbotron } from 'reactstrap'
 
 
+class Header extends Component {
+    render() {
+        return(
+            <React.Fragment>
+                <Navbar dark>
+                    <div className="container">
+                        <NavbarBrand href="/">Ristorante Con Fusion</NavbarBrand>
+                    </div>
+                </Navbar>
+                <Jumbotron>
+                    <div className="container">
+                        <div className="row row-heaer">
+                            <div className="col-12 col-sm-6">
+                                <h1>Ristorante Con Fusion</h1>
+                                <p>We take inspiration from the World's best cuisines, 
+                                    and created a unique fusion experience, 
+                                    Our lipsmacking creations will tickle your culinary senses!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </Jumbotron>
+            </React.Fragment>
+        );
+    }
+}
+
+export default Header;
+```
+  
+
+  - In here, we can make use of what is called as React fragment which enables us to group together a bunch of React elements and then return it.
+    - ```<></>```is the short form syntax for using the React fragment. (But, from the fragments documentation in the React site, it says the Short syntax may not be understood by all the popular browsers. So we used Long syntax)
+    - The long form would be ```<React.Fragment></>```
+    - Their alternative is to use a 'div' to enclose all the React elements.
+    - If you use a 'div' that will add in one more node into our DOM.
+    - By using the React fragment, you don't add in an extra node into the DOM. You just add in the React elements directly into the DOM.
+  - Now, I'm going to cut out ```import { Navbar, NavbarBrand } from 'reactstrap'``` and then move it into the HeaderComponent.
+  - Also, move the <Navbar> from MainComponent to HeaderComponent.
+  - and remove the ```color="primary"``` from the Navbar. Because I'm going to define my own CSS classes.
+  - ```import { Navbar, NavbarBrand, Jumbotron } from 'reactstrap'``` import one more reactstrap component. The Jumbotron allows me to specify some information that can be displayed at the top in my header.
+
+- And then, add in the FooterComponent.js file
+- FooterComponent.js
+```JavaScript
+import React from 'react';
+
+function Footer(props) {
+    return(
+    <div className="footer">
+        <div className="container">
+            <div className="row justify-content-center">             
+                <div className="col-4 offset-1 col-sm-2">
+                    <h5>Links</h5>
+                    <ul className="list-unstyled">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Menu</a></li>
+                        <li><a href="contactus.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div className="col-7 col-sm-5">
+                    <h5>Our Address</h5>
+                    <address>
+		              121, Clear Water Bay Road<br />
+		              Clear Water Bay, Kowloon<br />
+		              HONG KONG<br />
+		              <i className="fa fa-phone fa-lg"></i>: +852 1234 5678<br />
+		              <i className="fa fa-fax fa-lg"></i>: +852 8765 4321<br />
+		              <i className="fa fa-envelope fa-lg"></i>: <a href="mailto:confusion@food.net">
+                         confusion@food.net</a>
+                    </address>
+                </div>
+                <div className="col-12 col-sm-4 align-self-center">
+                    <div className="text-center">
+                        <a className="btn btn-social-icon btn-google" href="http://google.com/+"><i className="fa fa-google-plus"></i></a>
+                        <a className="btn btn-social-icon btn-facebook" href="http://www.facebook.com/profile.php?id="><i className="fa fa-facebook"></i></a>
+                        <a className="btn btn-social-icon btn-linkedin" href="http://www.linkedin.com/in/"><i className="fa fa-linkedin"></i></a>
+                        <a className="btn btn-social-icon btn-twitter" href="http://twitter.com/"><i className="fa fa-twitter"></i></a>
+                        <a className="btn btn-social-icon btn-google" href="http://youtube.com/"><i className="fa fa-youtube"></i></a>
+                        <a className="btn btn-social-icon" href="mailto:"><i className="fa fa-envelope-o"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div className="row justify-content-center">             
+                <div className="col-auto">
+                    <p>© Copyright 2018 Ristorante Con Fusion</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    )
+}
+
+export default Footer;
+```
+
+- After finish writing HeaderComponent.js and FooterComponent.js, we are going to import those two to the MainComponent and use it.  
+MainComponent.js
+
+```JavaScript
+import React, { Component } from 'react';
+import Menu from './MenuComponent';
+import DishDetail from './DishdetailComponent';
+import Header from './HeaderComponent';
+import Footer from './FooterComponent';
+import { DISHES } from '../shared/dishes';
+
+class Main extends Component {
+
+  constructor(props) {
+    super(props);
+
+    this.state = {
+      dishes: DISHES,
+      selectedDish: null
+    };
+  }
+
+onDishSelect(dishId) {
+    this.setState({ selectedDish: dishId});
+}
+
+render() {
+    return (
+      <div>
+        <Header />
+        <Menu dishes={this.state.dishes}
+            onClick={(dishId) => this.onDishSelect(dishId)} />
+        <DishDetail dish={this.state.dishes.filter((dish) => dish.id === this.state.selectedDish)[0]} />
+        <Footer />
+      </div>
+    );
+  }
+}
+
+export default Main;
+```
+- Let's apply a few CSS classes so that our header and footer come to life with vibrant colors.
+- App.css
+```css
+.row-header{
+    margin:0px auto;
+    padding:0px auto;
+}
+
+.row-content {
+    margin:0px auto;
+    padding: 50px 0px 50px 0px;
+    border-bottom: 1px ridge;
+    min-height:400px;
+}
+
+.footer{
+    background-color: #D1C4E9;
+    margin:0px auto;
+    padding: 20px 0px 20px 0px;
+}
+.jumbotron {
+    padding:70px 30px 70px 30px;
+    margin:0px auto;
+    background: #9575CD ;
+    color:floralwhite;
+}
+
+address{
+    font-size:80%;
+    margin:0px;
+    color:#0f0f0f;
+}
+
+.navbar-dark {
+    background-color: #512DA8;
+}
+```
 ## Single Page Application
 ## Assignment 2: React Router and Single Page Applications
 ## UI Design and Prototyping

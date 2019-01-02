@@ -79,7 +79,7 @@ DishdetailComponent.js:14 Dishdetail Component componentDidUpdate invoked
 - **Cannot have local state or access lifecycle hooks**
 - Now, let's change our MenuComponent.js and DishdetailComponent.js into Functional Components
 - MenuComponents.js
-```
+```JavaScript
 import React from 'react';
 import { Card, CardImg, CardImgOverlay, CardTitle } from 'reactstrap';
 
@@ -116,7 +116,7 @@ import { Card, CardImg, CardImgOverlay, CardTitle } from 'reactstrap';
 export default Menu;
 ```
 - DishdetailComponent.js
-```
+```JavaScript
 import React from 'react';
 import { Card, CardImg, CardText, CardBody, CardTitle } from 'reactstrap';
 
@@ -228,6 +228,29 @@ export default DishDetail;
   - React Fiber: new reconciliation algorithm in React 16
     - Incremental rendering
     - It is a lot more faster in performing the diffing and identifying what needs to be changed in the Browser DOM to update the views.
+
+#### 2.4. Exercise: Header and Footer
+- We will add in Font Awesome based icons to your React application, and also add in a header and footer for our application so that it gets a nice, clean structure for the views within our application.
+- ```yarn add font-awesome@4.7.0```
+- ```yarn add bootstrap-social@5.1.1``` which allows us to create social media buttons in our application.
+- and then, in index.js file import those two(font-awesome, bootstrap-social)
+```JavaScript
+import React from 'react';
+import ReactDOM from 'react-dom';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'font-awesome/css/font-awesome.min.css';
+import 'bootstrap-social/bootstrap-social.css';
+import './index.css';
+import App from './App';
+import * as serviceWorker from './serviceWorker';
+
+ReactDOM.render(<App />, document.getElementById('root'));
+
+// If you want your app to work offline and load faster, you can change
+// unregister() to register() below. Note this comes with some pitfalls.
+// Learn more about service workers: http://bit.ly/CRA-PWA
+serviceWorker.unregister();
+```
 
 
 ## Single Page Application

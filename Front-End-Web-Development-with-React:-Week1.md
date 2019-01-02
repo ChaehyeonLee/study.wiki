@@ -84,7 +84,7 @@ At the top layer, you have the Node.js and Standard Library which are all implem
 - Now, if I type ```npm start```, whatever that start is configured as in the package.json file. We specified that as "npm run lite" and the "lite" was specified as "lite-server". So, essentially, we are saying "start the lite-server"
 - Once I type 'npm start', it will start the lite-server and it'll serve up the contents of this folder.
 - Let's change index.html file to
-```
+```html
 <!DOCTYPE html>
 <html>
     <head></head>
@@ -229,7 +229,7 @@ At the top layer, you have the Node.js and Standard Library which are all implem
   - and, change inside ```<div className="App"> ... </div>``` to ```<Navbar dark color="primary"></Navbar>```
   - So this immediately puts in the Navbar Reactstrap component into my React application.
   - and then, add ```<div>``` and ```<Navbrand>```
-```
+```JavaScript
 import React, { Component } from 'react';
 import logo from './logo.svg';
 import { Navbar, NavbarBrand } from 'reactstrap'
@@ -283,7 +283,7 @@ export default App;
 - within this components folder, let's create a new file and name this as 'MenuComponent.js'
 - in this 'MenuComponent.js', I'm going to add in my new component.
 - The basic structure for a component is  
-```
+```JavaScript
 import React, { Component } from 'react';
 
 class Menu extends Component {
@@ -335,7 +335,7 @@ export default Menu;
   - Which also means that I go to 'app.js' and then change ```<div className="App">``` to ```<div>```
 
 - MenuComponent.js
-```
+```JavaScript
 import React, { Component } from 'react';
 import { Media } from 'reactstrap';
 
@@ -414,7 +414,7 @@ class Menu extends Component {
 export default Menu;
 ```
 - App.js  
-```
+```JavaScript
 import React, { Component } from 'react';
 import logo from './logo.svg';
 import { Navbar, NavbarBrand } from 'reactstrap'
@@ -491,7 +491,7 @@ export default App;
 - I'm going to use the 'shared/' subfolder to store all the information that is shared among various components in my React Application that I'm designing.
 - In shared/, I'm going to create a new file named 'dishes.js'. And paste all of the information about the dishes in the form of an array. And then export it from this dishes.js file
 - 'dishes.js' for example,
-```
+```JavaScript
 export const DISHES =
     [
         {
@@ -523,7 +523,7 @@ export const DISHES =
   - ```<Menu dishes={this.state.dishes} />```
   - So, this way, the dishes that I have defined in the state for my App component is now made available as props to my Menu component.
   - App.js
-```
+```JavaScript
 import React, { Component } from 'react';
 import logo from './logo.svg';
 import { Navbar, NavbarBrand } from 'reactstrap'
@@ -561,7 +561,7 @@ export default App;
 
 - Now, to render my dish information in a different way, let's use 'Card' object, instead of Media object form reactstrap.
   - MenuComponent.js
-```
+```JavaScript
 import React, { Component } from 'react';
 import { Card, CardImg, CardImgOverlay, CardText, CardBody, CardTitle } from 'reactstrap';
 
@@ -611,7 +611,7 @@ export default Menu;
   - When I click on the Card, that Card information is passed into this method called onDishSelect.
   - Also, when the dish is selected, I want to render the details of the dish. So I'm going to add renderDish(dish) { ... } method.
   - MenuComponent.js
-```
+```JavaScript
 import React, { Component } from 'react';
 import { Card, CardImg, CardImgOverlay, CardText, CardBody, CardTitle } from 'reactstrap';
 
@@ -704,7 +704,7 @@ export default Menu;
 - with the React 16.3, componentWillMount() method has been deprecated and you're no longer advised to use this method.
 - From 17.0 onward this method will be completely removed from React.
 - You can see these methods are actually called with using console.log(), like this. MenuComponent.js
-```
+```JavaScript
 import React, { Component } from 'react';
 import { Card, CardImg, CardImgOverlay, CardText, CardBody, CardTitle } from 'reactstrap';
 

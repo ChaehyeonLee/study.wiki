@@ -207,7 +207,7 @@ export default DishDetail;
 
 #### 2.2. Virtual DOM Diffing and Re-rendering
 - Not all components make it affected by changes to the state of your application.
-
+[](https://github.com/ChaehyeonLee/study/blob/master/github_wiki_imgs/Virtual_DOM_Diffing_and_Re-rendering.png)
 
 
 

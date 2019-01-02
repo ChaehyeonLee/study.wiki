@@ -207,8 +207,27 @@ export default DishDetail;
 
 #### 2.2. Virtual DOM Diffing and Re-rendering
 - Not all components make it affected by changes to the state of your application.
-[](https://github.com/ChaehyeonLee/study/blob/master/github_wiki_imgs/Virtual_DOM_Diffing_and_Re-rendering.png)
 
+
+<img src="https://github.com/ChaehyeonLee/study/blob/master/github_wiki_imgs/Virtual_DOM_Diffing_and_Re-rendering.png" width="500">
+
+
+- Three components are marked with red color are the ones that have been affected by a change in the state for my React application.
+- That means, you will have to re-render your view in the browser
+- That means, you will need to manipulate the Browser DOM
+- The React application will compare the differences between the previous version of the DOM and the current modified version of the DOM. To notice which parts of the Virtual DOM tree have changed, then you know which of the components need to be re-rendered.
+- These three red components are effected due to the change in the state, then it may result in re-rendering of all those nodes that are marked in purple to the right of this picture. So, only that part of the DOM tree may have to be re-rendered.
+
+#### 2.3. Updating the DOM
+- Diffing algorithm will detect those nodes that are changed
+  - Updates the entire sub-tree if diffing detects that two elements are of different types
+  - Using "key" you can hint child elements as stable
+    - No need to re-render where keys do not change
+    - In case of rendering multiple items, for example, in a list, you can use the key attribute in the list items in order to indicate which child elements are stable.
+    - Indeed, that is the reason when we rendered list, we always supply the key attribute to each list item.
+  - React Fiber: new reconciliation algorithm in React 16
+    - Incremental rendering
+    - It is a lot more faster in performing the diffing and identifying what needs to be changed in the Browser DOM to update the views.
 
 
 ## Single Page Application

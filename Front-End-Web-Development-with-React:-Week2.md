@@ -434,6 +434,46 @@ address{
     background-color: #512DA8;
 }
 ```
+#### 2.5. React Router
+- Collection of navigational components
+  - Enables navigation among views(pages)
+  - Router components, Route matching components and Navigation components
+- Uses a browser-based bookmarkable URLs as an instruction to navigate to a client-generated view in your web app
+  - Can also pass along optional parameters
+- Even though your web application occupies one single page, internally, the views can be navigated amongst each other. And the navigation is effected by the use of bookmarkable URLs.
+
+#### 2.6. Web App Routing
+- Install react-router-dom : This makes available to us a Router Component
+- Router Component: <BrowserRouter> (one of the router components)
+  - Creates specialized history object
+    - that enables us to navigate among the pages just like the way we navigate among the various pages in a website.
+  - Also <HashRouter> if you are using a static file server
+    - Which enables you to do navigations to URLs that contain hashes.
+    - In our application, we'll be using plain URLs without the hash. So, that's why I will apply that BrowserRouter component
+  - Enclose your app in BrowserRouter
+
+#### 2.7. Route Matching
+- The URLs are a way of identifying which view to navigate to.
+- Route matching components: <Route> and <Switch>
+  - <Route>'s **path prop** enables specification of the current location's pathname
+  - <Route>'s **component prop** specifies the corresponding view for the location
+  - Using **exact attribute** ensures that the path must be exactly matched
+  - <Redirect> enables the **default route** specification
+  - <Switch> enables **grouping** together several routes
+    - Will iterate over all its children and find the first one that matches the path
+
+#### 2.8. Navigation
+- Navigation is supported through the <Link> and <NavLink> components(that is provided by the ReactRouter):
+  - <Link> creates links in your application
+    - Will render as <a> in the HTML
+  - <NavLink> also attaches the _active_ class(CSS) to the link when its prop matches the current location
+
+#### 2.9. Exercise: React Router
+- Integrate react router into our application and then make use of it to navigate to various views in our application
+- ```yarn add react-router-dom@4.2.2```
+
+
+
 ## Single Page Application
 ## Assignment 2: React Router and Single Page Applications
 ## UI Design and Prototyping

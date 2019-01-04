@@ -471,8 +471,75 @@ address{
 #### 2.9. Exercise: React Router
 - Integrate react router into our application and then make use of it to navigate to various views in our application
 - ```yarn add react-router-dom@4.2.2```
+- We use \<Switch\> Component to enclose a couple of \<Route\>s into my main component. 
+- One way you can supply a component to \<Route\> is define the function component in line. The other way would be for me to explicitly declare the function component.
+  - ```<Route path="/home" component={HomePage} />```
+  - 
+```
+    const HomePage = () => {
+        return(
+            <Home />
+        );
+    }
+```
+  - Also, we can pass props in as a function component
+  - ```<Route exact path="/menu" component={() => <Menu dishes={this.state.dishes} />} />```
+- And, I will make use of \<Redirect\> to specify a default route.
+- ```<Redirect to="/home" />```
+- If the route does not match any one of these(either home or menu), then I will redirect to home.
+- In HeaderComponent, import Nav, NavbarToggler, Collapse, NavItem(from reactstrap) and NavLink(from react-router-dom)
+- When we apply NavLink, it will add an \<a\> tag to that link and also automatically add the _active_ if the URL matches what is being specified in the NavLink there.
+- ```expand="md"``` makes Navbar to be shown in its full form only for medium to extra large screen size. (From Bootstrap, you realize that we were able to collapse the Navbar for responsive website layout. We will collapsing the Navbar for extra-small and small screen sizes. If it is "sm", for small to extra large screen sizes the Navbar will be shown in its full form)
+- ```className="mr-auto" mr-auto from Bootstrap's course, you realize that this will add a right margin as much as necessary there.
+- 
+```
 
-
+<Collapse isOpen={this.state.isNavOpen} navbar>
+    <Nav navbar>
+        <NavItem>
+            <NavLink className="nav-link" to="/home">
+                <span className="fa fa-home fa-lg"></span> home
+            </NavLink>
+        </NavItem>
+        <NavItem>
+            <NavLink className="nav-link" to="/aboutus">
+                <span className="fa fa-info fa-lg"></span> About Us
+            </NavLink>
+        </NavItem>
+        <NavItem>
+            <NavLink className="nav-link" to="/menu">
+                <span className="fa fa-list fa-lg"></span> Menu
+            </NavLink>
+        </NavItem>
+        <NavItem>
+            <NavLink className="nav-link" to="/contactus">
+                <span className="fa fa-address-card fa-lg"></span> Contact Us
+            </NavLink>
+        </NavItem>
+    </Nav>
+</Collapse>
+```
+- Nav, NavItem, NavLink enable us to navigate to the various views of our application.
+- className="nav-link" is from Bootstrap which styles the link appropriately to fit it in to the Navbar
+- We also apply the \<Collapse\> reactstrap component to the navbar
+- And apply \<NavbarToggler\> in order to toggle this Collapse on and off. This adds in a button to the Navbar and this button will be shown only on extra-small to small screen sizes. For medium to extra large screen sizes, this button will be hidden.
+- In order to make 'toggleNav()' method available for use within your JSX, you need to 'bind' this in your code.(Earlier, you recall that we used to do that as an arrow function. This is another way of doing it)
+- ```this.toggleNav = this.toggleNav.bind(this);```
+- In the FooterComponent, we changed 
+```
+<li><a href="#">Home</a></li>
+<li><a href="#">About</a></li>
+<li><a href="#">Menu</a></li>
+<li><a href="contactus.html">Contact</a></li>
+```
+to
+```
+<li><Link to="/home">Home</Link></li>
+<li><Link to="aboutus">About Us</Link></li>
+<li><Link to="menu">Menu</Link></li>
+<li><Link to="contactus">Contact Us</Link></li>
+```
+by using \<Link\> from 'react-router-dom'
 
 ## Single Page Application
 ## Assignment 2: React Router and Single Page Applications

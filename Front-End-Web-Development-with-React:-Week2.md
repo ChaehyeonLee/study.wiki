@@ -489,8 +489,8 @@ address{
 - If the route does not match any one of these(either home or menu), then I will redirect to home.
 - In HeaderComponent, import Nav, NavbarToggler, Collapse, NavItem(from reactstrap) and NavLink(from react-router-dom)
 - When we apply NavLink, it will add an \<a\> tag to that link and also automatically add the _active_ if the URL matches what is being specified in the NavLink there.
-- ```expand="md"``` makes Navbar to be shown in its full form only for medium to extra large screen size. (From Bootstrap, you realize that we were able to collapse the Navbar for responsive website layout. We will collapsing the Navbar for extra-small and small screen sizes. If it is "sm", for small to extra large screen sizes the Navbar will be shown in its full form)
-- ```className="mr-auto" mr-auto from Bootstrap's course, you realize that this will add a right margin as much as necessary there.
+- ```expand="md"``` makes Navbar to be shown in its full form only for medium to extra large screen size. (From Bootstrap, you realize that we were able to collapse the Navbar for responsive website layout. We will collapsing the Navbar for extra-small and small screen sizes. If it is "sm", for small to extra large screen sizes the Navbar will be shown in its full form)  
+- ```className="mr-auto"``` mr-auto from Bootstrap's course, you realize that this will add a right margin as much as necessary there.  
 - 
 ```
 

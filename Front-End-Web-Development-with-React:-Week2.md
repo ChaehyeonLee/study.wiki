@@ -523,8 +523,8 @@ address{
 - className="nav-link" is from Bootstrap which styles the link appropriately to fit it in to the Navbar
 - We also apply the \<Collapse\> reactstrap component to the navbar
 - And apply \<NavbarToggler\> in order to toggle this Collapse on and off. This adds in a button to the Navbar and this button will be shown only on extra-small to small screen sizes. For medium to extra large screen sizes, this button will be hidden.
-- In order to make 'toggleNav()' method available for use within your JSX, you need to 'bind' this in your code.(Earlier, you recall that we used to do that as an arrow function. This is another way of doing it)
-- ```this.toggleNav = this.toggleNav.bind(this);```
+- In order to make 'toggleNav()' method available for use within your JSX, you need to 'bind' this in your code.(Earlier, you recall that we used to do that as an arrow function. This is another way of doing it)  
+- ```this.toggleNav = this.toggleNav.bind(this);```  
 - In the FooterComponent, we changed 
 ```
 <li><a href="#">Home</a></li>

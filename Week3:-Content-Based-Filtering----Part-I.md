@@ -245,3 +245,30 @@ Un-selected is correct
 - Content-based filtering based on assessing the content profile of each item; can be done from metadata or user tagging
 - User profiles built by aggregating profiles of items rated/consumed, possibly with a weighting scheme
 - Evaluate unrated items by matching item profile against user profile: vector cosine
+
+
+## [ 2. Advanced Content-Based Techniques and Interfaces]
+#### 2.1 Entree Style Recommenders -- Robin Burke Interview
+- Q > Which of the following is the best explanation of how Entree’ would handle navigating from one restaurant by changing the cuisine type to another cuisine? For example, suppose I was browsing Burger King (not really an example) and decided I liked it, but wanted Mexican food.
+- A > It would create an imaginary restaurant just like the first restaurant, but in the new cuisine type, and then use case-based reasoning techniques to find the most similar restaurants in the database.
+
+#### 2.2. Case-Based Reasoning -- Interview with Barry Smyth
+- Q > What is the basic idea behind case-based reasoning?
+- A > The case-based reasoning is essentially a form of memory-based reasoning. The idea is to try and use past problems and their solutions to solve new problems.
+- Q > Suppose we were trying to build a system to help diagnose a target patient with an unknown illness based on lab tests, measurements, and other data from a medical record. Which of these would most clearly be a case-based reasoning approach?
+- A > A system has a library of medical records and diagnoses and that looks for and retrieves a set of other patients with records most like that of the target patient. It can then report on what diagnoses those closely-matching patients had.
+
+#### 2.3. Dialog-Based Recommenders -- Interview with Pearl Pu
+- Q > What are the critiquing-based recommender systems?
+- A > In critiquing-based recommender systems, users are welcome to provide feedback, which call them critiques, on the recommended items. And this dialog style is in contrast to the traditional motto where users receive recommendation in one interaction.
+
+#### 2.4. Search, Recommendation, and Target Audiences -- Interview with Sole Pera
+- Q > What is the relationship between search and recommendation
+- A > Both address a real information need of the user and they share a common step. Like understanding what the user needs, and then being able to find relevant resources. And the main difference is what triggers that information need. In search, the user knows what he wants. On the recommender, the recommender tries to kind of think ahead and say, what would this user need? And try to come up with resources or ideas or items or products that the user haven't thought of.
+
+#### 2.5. Beyond TFIDF -- Interview with Pasquale Lops
+- Q > What factors have led to the increased incorporation of content-based techniques into recommendation?
+- A > 
+  - 1. The increased availability of content information through social tagging and reviews. 
+  - 2. The increased availability of semantic relationship data through Wikipedia, BabelNet, etc. 
+  - 3. The desire to overcome the limitations of collaborative techniques such as the lack of meaningful explanations.

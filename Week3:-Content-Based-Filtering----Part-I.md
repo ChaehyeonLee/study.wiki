@@ -269,6 +269,6 @@ Un-selected is correct
 #### 2.5. Beyond TFIDF -- Interview with Pasquale Lops
 - Q > What factors have led to the increased incorporation of content-based techniques into recommendation?
 - A > 
-  - 1. The increased availability of content information through social tagging and reviews. 
-  - 2. The increased availability of semantic relationship data through Wikipedia, BabelNet, etc. 
-  - 3. The desire to overcome the limitations of collaborative techniques such as the lack of meaningful explanations.
+- 1. The increased availability of content information through social tagging and reviews. 
+- 2. The increased availability of semantic relationship data through Wikipedia, BabelNet, etc. 
+- 3. The desire to overcome the limitations of collaborative techniques such as the lack of meaningful explanations.

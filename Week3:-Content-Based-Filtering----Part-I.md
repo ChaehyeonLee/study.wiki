@@ -245,5 +245,3 @@ Un-selected is correct
 - Content-based filtering based on assessing the content profile of each item; can be done from metadata or user tagging
 - User profiles built by aggregating profiles of items rated/consumed, possibly with a weighting scheme
 - Evaluate unrated items by matching item profile against user profile: vector cosine
- 
-## [ 2. Advanced Content-Based Techniques and Interfaces ]

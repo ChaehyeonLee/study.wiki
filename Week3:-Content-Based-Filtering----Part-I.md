@@ -106,6 +106,144 @@ Un-selected is correct
   - We'll formalize that with the concept of TFIDF weighting.
 
 #### 1.12. TFIDF weighting
+- This is a strategy of waiting that comes from the field of information retrieval.
+- Term Frequency * Inverse Document Frequency
+- Term Frequency = Number of occurrences of a term in the document (can be a simple count)
+- Inverse Document Frequency = How few documents contain this term
+  - Typically, log(#documents / #documents with term)
+  - The higher the number of documents that have this term, the lower the IDF value is.
 
+#### 1.13. What does TFIDF do?
+- Automatic demotion of stopwords, common terms
+- Promotes core terms over incidental ones("core" here, means it appears frequently in your document)
+- But where does it fail?
+  - If core term/concept isn't actually used (much) in document(e.g., legal contracts)
+  - Poor searches (other techniques for that)
 
+#### 1.14. How does TFIDF apply to CBF?
+- TFIDF concept can be used to create a profile of a document/object
+  - A movie could be described as a weighted vector of its tags(details next lecture)
+  - e.g., This book you just said that you like, well, it's very much about the Civil War, and a little bit about romance, and a lot about General Grant, and a little bit about Robert E Lee.
+- These TFIDF profiles can be combined with ratings to create user profiles, and then matched against future documents
+
+#### 1.15. Variants and Alternatives
+- Some applications use variants on TF
+  - 0/1 boolean frequencies (occurs above threshold)
+  - Logarithmic frequencies (log(tf+1))
+  - Normalized frequency (divide by document length)
+- BM25(aka Okapi BM25) is a ranking function used by search engines:
+  - Includes frequency in query, in document, number of documents, length
+  - Variants with different weights: BM11, BM15, ...
+
+#### 1.16. Actually much harder, as we said
+- Phrases and n-grams
+  - "computer science"!="computer" and "science"
+  - Adjacency
+- Significance in Documents
+  - Titles, headings, ...
+- General Document Authority
+  - Pagerank(that's computed whether a document was authoritative based on whether other authoritative documents linked to it) and similar approaches
+- Implied Content
+  - This can often be the hardest thing. What if the document never mentions the thing it's about
+  - Imagine that you want to find the schedule for the New York Yankees, and the schedule just said, "May 3rd, 4th, 5th at Chicago, May 7th, 8th 9th host Tampa Bay" and the words New York Yankees never appeared.
+  - How could you find out that that's relevant? 
+  - One way might be to look at the 'links' and the 'usage'
+  - There's other ways to understand contents besides what's actually there.
+
+#### 1.17. Take-Away and Moving Forward
+- You should
+  - Understand TFIDF and why it is needed
+  - Also understand its limitations
+- Next
+  - Building and applying content profiles
+
+#### 1.18. Learning Objectives
+- To how to build content-based recommenders based on TFIDF concepts, including:
+  - Computing vectors to describe items
+  - Building profiles of user preference
+  - Predicting user interest in items
+- To understand key variants in implementing CBF recommenders, and their strengths and weaknesses
+
+#### 1.19. Key concept: Keyword Vector
+- The universe of possible keywords defines a content space
+  - Each keyword is a dimension
+  - Each item has a position in that space; that position defines a vector
+  - Each user has a taste profile (or more than one) that is also a vector in that space
+  - The match between user preference and items is measured by how closely the two vectors align
+  - May want to limit/collapse keyword space(e.g., a common technique from natural language processing is "stemming and stopping"; Stemming means we're going to take words that have different endings but the same root, and collapse them together so that 'computing' and 'computer' and 'compute' are all one keyword.; Stopping is to say that there are stop words, phrases that are so common, they have no meaning, whatsoever in telling us about something. Words like 'the' and 'and'; Now if we have defined keywords we probably don't need to do stemming and stopping. But if we're getting our keywords from other public sources, we may need to precess that data to come up with useful keywords)
+
+#### 1.20. Useful reference
+- Vector Space Model (originally conceived for queries, indexing)
+  - http://en.wikipedia.org/wiki/Vector_space_model
+  - Salton, Wong, and Yang(1995) "A Vector Space Model for Automatic Indexing," CACM 18:11.
+
+#### 1.21. Where choices come into play ...
+- Representing an item through a keyword vector:
+  - Simple 0/1 (keyword applies or doesn't)
+  - Simple occurrence count
+  - TFIDF, most commonly:
+    - ```#occurrences in doc * log(#docs/ #docs with term)```
+  - Other variants that include factors such as document length
+  - Eventually, this vector is often normalized
+
+#### 1.22. Consider the movie/tag case ...
+- Do we consider tags to be yes-or-no?(TF)
+  - Actor(we don't really get a measure for how much "Tom Hanks" a movie has)
+  - Descriptive(is how often a tag is applied a proxy for how relevant/significant the feature is? - yes)
+- Do we care about IDF?
+  - Actor(are infrequent actors more significant than start?-no)
+  - Descriptive(is "prison scene" more significant than "car chase" or "romance"?-there it might be. if I like a couple of movies with prison scenes and I realize there's just not that many prison scene movies. That might be a better determiner of my taste than that I liked a movie that's romance, because there's lots of romances. And maybe each of those romances I liked, I liked for some other reason too, like the fact that it had a car chase.)
+
+#### 1.23. From items to User Profiles (1)
+- Vector Space model represents user preference as a single scalar value for each dimension(for each key word or term). That means that there's no difference between 'liking' and 'importance'
+  - Works well in some applications(query terms: If I like articles about football, that makes them more importance in my query.)
+  - Not as much in others(I like Hollandaise sauce a lot, but don't actually care much if it is in a dish I'm ordering)
+ - Consider how this may play out with movie keywords ... or news ...
+- How do we accumulate profiles?
+  - Add together the item vectors?
+    - Do we normalize first?
+      - Do we believe an item with a more populated vector is more descriptive of preferences? Then maybe no.
+      - Do we think all items should be the same weight? Then maybe yes.
+    - Do we weigh the vectors somehow?
+      - Could use ratings for weight ...
+      - Could use currency, confidence ...
+- How do we factor in ratings?
+  - Simply unary - aggregate profiles of items we rated without weights
+  - Simple binary - add positives and subtract negatives?
+  - Unary with threshold - only put items above a certain rating into our profile (but all likes are equal) - we often think 3.5 in MovieLens
+  - Weight, but positive only - higher weight for things with higher scores
+  - Weight, and include negative also - negative weight for low ratings (normalize rating scale, so your average rating is zero and use the weight associated with the normalized ratings)
+- How do we update profiles (new ratings)?
+  - Don't - just throw away the profile and recompute it each time (wasteful)
+  - Weight new/old similarly - keep track of total weight in profile and mix in new rating (linear combination)
+    - we might need a special case if you change your rating; subtract old
+  - Decay old profile and mix in new(e.g., may decide that profile should be dominated by most recent movies - formula might be 0.95 * old + 0.05 * new, in normalized form)
+
+#### 1.23. Computing Predictions
+- Prediction is the cosine of the angle between the two vectors (profile, item)
+- This is the dot-product of normalized vectors, or if you prefer, the dot product divided by the product of the two lengths
+- Cosine ranges between -1 and 1(0 and 1 if all positive values in vectors) - closer to 1 is better.
+- Top-n, or scale for rating-scale predictions.
+
+#### 1.24. Strengths of this Approach
+- Entirely content-based
+- Understandable profile
+- Easy computation
+-Flexibility - can integrate with query-based systems, case-based approaches
+
+#### 1.25. Challenges
+- Figuring out the right weights and factors
+  - Is more _more_, or just reiteration of the same
+  - How to deal with ratings
+
+#### 1.26. Limitations
+- This is a highly simplified model, cannot handle interdependencies
+  - I like Sandra Bullock in Action movies, but Meg Ryan in Romantic Comedy movies
+  - I like comedies with violence, and historical documentaries, but not historical comedies or violent documentaries
+
+#### 1.27. Take-aways
+- Content-based filtering based on assessing the content profile of each item; can be done from metadata or user tagging
+- User profiles built by aggregating profiles of items rated/consumed, possibly with a weighting scheme
+- Evaluate unrated items by matching item profile against user profile: vector cosine
+ 
 ## [ 2. Advanced Content-Based Techniques and Interfaces ]

@@ -81,7 +81,7 @@ Variations of O(I;u,q,x) may choose other orders:
 
 So, the top-N is not necessarily the N highest scores
 
-#### 2.10. Extended Recommendation  
+#### 4.10. Extended Recommendation  
 An ordering may also depend on the number of items desired:  
 
 ```O(n,I;u,q,x)```  
@@ -90,7 +90,7 @@ An ordering may also depend on the number of items desired:
 - So we can extend our recommendations by including that parameter N as a parameter of the order to recognize the fact that the order might be different depending on what's in the destination.
   - Is this a ten item-list, a five-item list or maybe even a single-item coupon, that I'm printing at the register?  
 
-#### 2.11. Wrap-Up
+#### 4.11. Wrap-Up
 - Recommendation can conceptually integrate with search and context-awareness
 - We'll be using this notation throughout
 - Rest of specialization will have more ways of computing these functions

@@ -1,20 +1,20 @@
 ## [ 01. Introduction ]
 
-### Information Retrieval
+### 1.1. Information Retrieval
 - Static content base
     - Invest time in indexing content
 - Dynamic information need
     - Queries presented in "real time"
 - Common approach: TFIDF(Term Frequency Inverse Document Frequency) -> Rank documents by term overlap, Rank terms by frequency
 
-### Information Filtering
+### 1.2. Information Filtering
 - 아래와 같은 점에서 Information Retrieval과는 Reverse assumptions
     - Static information need
     - Dynamic content base
 - Invest effort in modeling user need
 - Pass new content through filters
 
-### A Bit of History
+### 1.3. A Bit of History
 - 처음으로 추천 시스템이라고 알려지게 된 것은 The GroupLens Project의 Automated CF.
 - Usenet News를 위해 ACF를 사용했는데, 사용자들이 article을 읽고 1~5의 점수를 매긴다. 그리고 이 점수들을 바탕으로 취향이 비슷한 사용자에게 article을 추천해주는 것. It works meaningfully well!
   
@@ -26,14 +26,14 @@
 - 5. 이 neighbors's opinions를 이용해 추천을 해줌(Select itmes; Predict Ratings)
 
 
-## Recommenders
+### 1.4. Recommenders
 > Tools to help identify worthwhile stuff
 - Filtering interfaces; Email filters, clipping services
 - Recommendation interfaces; Suggestion lists, "top-n", offers and promotions
 - Prediction interfaces; Evaluate candidates, predicted ratings
 
 
-## 중요 Vocabulary
+### 1.5. 중요 Vocabulary
 - Rating: expression of preference
     - 1. Explicit rating <- direct from the user
     - 2. Implicit rating <- inferred from user activity
@@ -42,7 +42,7 @@
 - Content: attributes, text, etc either in or about item
 - Collaborative: attributes, content of the item itself를 보는 대신, the way that users interact with the item을 보는 것
 
-## Recommendation Approaches
+### 1.6. Recommendation Approaches
 - Non-Personalized and Stereotyped
     - popular하거나 아직 popular하지 않더라도 사용(tries this)해보는 사람들이 이것을 좋아하면 추천.
     - 나이, 성별, 사는 곳 등에 따른 stereotype으로 추천
@@ -55,13 +55,13 @@
 - Collaborative
     - learn what each person likes from the individual, 그리고 그 사람이 좋아할만한 other things에 대한 추천을 하기 위해 everyone else in a community의 experiences를 사용한다.
 
-## Designing Recommender
+### 1.7. Designing Recommender
 - 1. Collecting Opinion and Experience Data
 - 2. Finding the Relevant Data for a Purpose
 - 3. Computing the Recommendations
 - 4. Presenting the Data in a Useful Way
 
-## Recommenders as Big Data
+### 1.8. Recommenders as Big Data
 - Recommenders는 Big Data 기술의 wonderful example이다.  
 - Recommender systems are continually adopting new machine learning techniques to squeeze ever more bits of power out of the data that we have to provide better user experience.
   
@@ -85,61 +85,54 @@ LensKit toolkit: Open-Source Recommender Toolkit in Java
 - 1. Explicit -> Rating, Review, Vote, ...; just ask the users what they think!
 - 2. Implicit -> Click, Purchase, Follow, ...; data that is collected from user's actions as they interact with a service
 
-### Explicit
-- 1. Star Ratings: 별점을 5개, 7개, 10개등으로 늘리거나 half-satrs를 가능하게 했을 경우, 사용자가 이러한 expressiveness를 더 좋아한다는 것을 알아냈지만 when we try to use the additional granularity to do recommendation, it doesn't seem to gain us any actual benefit -> So, more information is not necessarily better if users can't use it reliably. but it can still make them happier with the site and feel like they're able to better express their opinions.
+### 3.1 Explicit
+- 1. Star Ratings: 별점을 5개, 7개, 10개등으로 늘리거나 half-stars를 가능하게 했을 경우, 사용자가 이러한 expressiveness를 더 좋아한다는 것을 알아냈지만 when we try to use the additional granularity to do recommendation, it doesn't seem to gain us any actual benefit -> So, more information is not necessarily better if users can't use it reliably. but it can still make them happier with the site and feel like they're able to better express their opinions.
 - 2. Thumbs and Likes : very common with ephemeral items(that don't have a long life span). And up and down votes provide a very low cost to rate(별점을 얼마나 주지? 와 같은 과정이 필요 없이 내가 이것을 좋아하는가?에 대해서만 생각하면 됨.)
 
-
-
-***
-
-***
-
-
-
-
-
-
- When are ratings provided?
+### 3.2. When are ratings provided?
 1. Consumption - 그 item을 소비하는 중이나 그 후 즉시; doesn't suffer from memory effects.
 2. Memory - some time after experience.
 3. Expectation - user가 item을 소비하기 전; This is often the only kind of rating that's really possible for high cost low volume items such as houses or apartments or cars. 다른 item들과 비교했을 때, 많은 집이나 많은 차를 소유해 a lot a Preference data를 제공할 수 있는 사용자는 비교적 적은 수 이다. 따라서, in order to get a large amount of data, all you can go by is what they expect to get based on the description of the item. This also depends on the item description being accurate if you want to accurately gauge user's likely preference.
 4. Joke ratings - there are ratings that are sometimes provided that don't have any connection to consumption at all
 
-Implicit
+### 3.3. Implicit
 1. Reading Time - correlated reasonably well with their rating of the article
 2. Binary actions - Click on link(ad, result, cross-reference), Don't click on link, Purchase, Follow/Friend, ...
 
- Conclusion
+### 3.4. Conclusion
 1. Recommenders mine what users say and what they do to learn preferences
 2. Ratings provide explicit expressions of preference
 3. Implicit data benefits from greater volume
 
--------------------------------------------
-< 04. Predictions and Recommendations >
+***
 
-Predictions - Estimates of how much you'll like an item
-Recommendations - Recommendations are suggestions for items you might like(or might fit what you're doing)
+## [ 04. Predictions and Recommendations ]
 
-Prediction and Recommendation
+- Predictions - Estimates of how much you'll like an item
+- Recommendations - Recommendations are suggestions for items you might like(or might fit what you're doing)
+
+### 4.1. Prediction and Recommendation
 - Often, the two come together
 - Predictions:
     - Pro: helps quantify item
     - Con: provides something falsifiable(gives you something that can be wrong) -> 많은 경우에, 특히 사람들에게 물건을 판매하거나 information을 소비하게 하려고 할 때, 사람들이 "네가 틀렸어" 라고 말할 chance를 주지 않는 것이 낫다. That's why many search engines just give you a list. 
-- Recommendations
+- Recommendations:
     - Pro: provides good choices as a default
     - Con: if perceived as top-n, can result in failure to explore (if top few seem poor)
 
-Another dimension to consider
-- 에전에는 "우리가 이것을 오직 너를 위해서 골랐어! 이건 5점 만점에 4.5점이야!"라고 말했다. 이는 explicit prediction. Explicit prediction did call attention to the recommendation or prediction. 그러나 문제점도 있다. Customers often felt they were being pushed towards something. 상점에 들어갔을 때, 나를 잘 알지 못하는 점원이 "당신에게 딱 맞는 TV가 이거야! 나는 당신이 new 60 inch LED를 원하는걸 알고 있어!"라고 말한다고 생각해보자. You have a natural reaction to push back and say "That's not what I wanted. You don't know me that well. All I said was I'm looking for a TV"
+### 4.2. Another dimension to consider
+- 에전에는 "우리가 이것을 오직 너를 위해서 골랐어! 이건 5점 만점에 4.5점이야!"라고 말했다. 이는 explicit prediction. Explicit prediction did call attention to the recommendation or prediction. 
+- 그러나 문제점도 있다. Customers often felt they were being pushed towards something. 상점에 들어갔을 때, 나를 잘 알지 못하는 점원이 "당신에게 딱 맞는 TV가 이거야! 나는 당신이 new 60 inch LED를 원하는걸 알고 있어!"라고 말한다고 생각해보자. You have a natural reaction to push back and say "That's not what I wanted. You don't know me that well. All I said was I'm looking for a TV"
 - 오히려 그 TV를 좀 더 잘 보이는 선반에 올려둔다고 생각해보자. That might use the very same recommender. but its a softer sell.
 - Today, balance between explicit prediction(falsifiable) and coarser granularity(you might like this!).
 - balance between these are the best(top-n) and softer presentation(here are some that might be interesting).
 - Balance between organic and explicit is one that you have to strike as you design an application.
------------------------------------------------
-< 05. Taxonomy of Recommenders (part1 of 2) >
 
-Analytical Framework
+***
+
+## [ 05. Taxonomy of Recommenders (part1 of 2) ]
+
+### 5.1 Analytical Framework
 - Dimensions of Analysis
     - Domain
     - Purpose
@@ -150,34 +143,34 @@ Analytical Framework
     - Interfaces
     - Recommendation Algorithms
 
-Domains of Recommendation
+### 5.2. Domains of Recommendation
 - Content to Commerce and Beyond; News, Information, Products, Matchmaking, Sequences(e.g., music playlists, ...)
 - One particularly interesting property; New items, Re-recommend old ones
 
-Purpose of Recommendation
+### 5.3. Purpose of Recommendation
 - The recommendations themselves(Sales, Information)
 - Education of user/customer;
-    - example 1> OWL(Organization Wide Learning) Tips -> They were described and they were assigned a particular priority score based on how useful the system thought each command would be to the person learning it.****
+    - example 1> OWL(Organization Wide Learning) Tips -> They were described and they were assigned a particular priority score based on how useful the system thought each command would be to the person learning it.
     - example 2> TripAdvisor -> a recommender site and review site for travel. provides recommendation scores and all sorts of review information. Their goal is to educate us about making the right decision and try to get us to join this community where we'll then give our feedback to the community.
     - example 3> ReferralWeb -> a recommender tied to an expertise finder
 - Build a community of users/customers around products or content
 
-Recommendation Context
+### 5.4. Recommendation Context
 - "What is the User doing at the time of recommendation?"
 -  "How does the context constrain the recommender?"(Groups, 'automatic consumption vs suggestion', level of attention, level of interruption?)-> for example, if the system knows that I'm hanging out with other people, it may make a recommendation for groups rather than for individuals.
 
-Whose Opinion?
+### 5.5 Whose Opinion?
 - experts? everybody? people like you?
 - 'Wine.com'  -> recommendations from experts
 - PHOAKS system(a research system) -> what's listed is a set of links that have been frequently endorsed by different people
 
-Personalization Level
+### 5.6. Personalization Level
 - Generic / Non-Personalized; Everyone receives same recommendations
 - Demographic; Matches a target group; 예를 들어, Brooks Brothers는 방문자의 다른 웹사이트에서의 activity들을 바탕으로 유추한 generic information을 이용해 front page에 어떤 상품을 보여줄 것인지 결정했다.
 - Ephemeral; Matches current activity -> 예를 들어, CDNOW did personalizations commercially for music. very much an ephemeral recommender. CDNOW는 사용자에게 최대 3명의 artists의 이름을 입력하게 하고 이를 이용해 추천을 해줬다. 현재의 CDNOW사이트는 also have persistent long term recommendations
 - Persistent; Matches long-term interests
 
-Privacy and Trustworthiness
+### 5.7. Privacy and Trustworthiness
 - "Who knows what about me?"
     - Personal information revealed
     - Indentity
@@ -187,11 +180,11 @@ Privacy and Trustworthiness
     - Vulnerability to external manipulation
     - Transparency of "recommenders"; Reputation
 
-Interfaces
+### 5.8. Interfaces
 - Types of Output; Predictions, Recommendations, Filtering, Organic vs. Explicit presentation
 - Types of Input; Explicit, Implicit
 
-Recommendation Algorithms
+### 5.9. Recommendation Algorithms
 - Non-Personalized Summary Statistics
 - Content-Based Filtering
     - Information Filtering
@@ -203,22 +196,24 @@ Recommendation Algorithms
 - Others
     - Critique / Interview Based Recommendations
     - Hybrid Techniques
----------------------------------------------
-< 06. Taxonomy of Recommenders (part2 of 2) >
 
-From the Abstract to the Specific
+***
+
+## [ 06. Taxonomy of Recommenders (part2 of 2) ]
+
+### 6.1. From the Abstract to the Specific
 - Basic Model
     - Users
     - Items
     - Ratings
     - (Community)
 
-Non-Personalized Summary Stats
+### 6.2. Non-Personalized Summary Stats
 - External Community Data; Best-seller; Most popular; Trending Hot
 - Summary of Community Ratings; Best-liked
     - for example, the summary stats in the ratings fo a hotel site like TripAdvisor. Item은 Hotel이 될 것이고, User은 Visitor이 될 것이다. When somebody comes in and says, "how good is this hotel?" -> We go through the ratings for this hotel, pull out all the ratings that match this hotel and report the average
 
-Content-Based Filtering
+### 6.3. Content-Based Filtering
 - Users rate items -> from that we build a model of user preferences against the item attributes
 - 영화를 예를 들어 생각해보면, 당신이 어떤 장르를 좋아하는지/싫어하는지 , 어떤 영화배우를 좋아하는지/싫어하는지 we learn all that because we can map the things you've rated against the attributes of those products(movies, in this case)
 - There are other ways to do content-based filtering(Alternative)
@@ -229,7 +224,7 @@ Content-Based Filtering
 - 영화를 예로 들어 설명하자면,
     - Movies는 Item이 되고, 이 각각의 Movie는 genre, actor/actress, director,...등의 properties를 가지고 있다. User는 User Model을 가지고 있고, 이 User Model은 User가 무슨 영화를 좋아하는지가 아니라, 어떤 property의 영화를 좋아하는지에 대한 table을 가지고 있다. User가 Ratings를 할 때 마다 이 table은 update되게 된다. 그리고 이후에 다른 영화가 내 User Model에 있는 attributes들과 얼마나 match하는 가에 따라 영화를 추천하게 된다.
 
-Personalized Collaborative Filtering
+### 6.4. Personalized Collaborative Filtering
 - Use opinions of others to predict/recommend
 - User model -> set of ratings
 - Item model -> set of ratings
@@ -247,7 +242,8 @@ Personalized Collaborative Filtering
     - 3. Dimensionality reduction
         -  You create a lower dimensionality matrix through mathematical techniques that compress the matrix and directly find a representation of taste
         - The interesting thing here is that the math works out so that I don't know what those dimensions are, but they're optimal which can be pretty cool. 
-Note on Evaluation
+
+### 6.5. Note on Evaluation
 - To properly understand relative merits of each approach, we will spend significant time on evaluation
 - We'll be looking at many types of evaluation
     - 1. Accuracy of predictions
@@ -258,15 +254,15 @@ Note on Evaluation
     - 3. Computational performance
     - 등등
 
-Other Approaches
+### 6.6. Other Approaches
 - Interactive recommenders(critique-based, dialog-based)
 - Hybrids of various techniques; we'll talk a little bit about the ways in which different recommenders can be combined to form one solid recommender that has some of the best properties of multiples
 
+***
 
----------------------------------------------
-< 07. Tour of Amazon >
+## [ 07. Tour of Amazon ]
 
-Analytical Framework
+### 7.1 Analytical Framework
 - Dimensions of Analysis
     - Domain - products already purchased
     - Purpose -  to get me to re-buy
@@ -286,7 +282,8 @@ Analytical Framework
     - Interfaces - set of recommendations
     - Recommendation Algorithms - a product association algorithm
 
----------------------------------------------
-< 08. Recommender Systems: Past, Present and Future >
-< 09. Assessment: Module Quiz >
-< 10. Introducing the Honors Track >
+***
+
+## [ 08. Recommender Systems: Past, Present and Future ]
+## [ 09. Assessment: Module Quiz ]
+## [ 10. Introducing the Honors Track ]

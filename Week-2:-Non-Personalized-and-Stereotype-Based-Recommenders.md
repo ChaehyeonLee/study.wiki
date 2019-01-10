@@ -97,10 +97,13 @@
 - Problem: When you have few ratings, it's difficult to be confident that the average rating is accurate
 - Solution: we just assume that, without any evidence, without any ratings, every item is average
 - And then each rating is a piece of evidence that this particular item is not average, either it's good or it's bad
-- And then in this formula, 'k' controls strength of evidence required
-- 노트필기 참조@@@@@@@@@@@1
+- And then in this formula, 'k' controls strength of evidence required  
 
-Confidence Intervals
+<img src="https://github.com/ChaehyeonLee/study/blob/master/github_wiki_imgs/damped_mean_1.png" width="800">
+
+<img src="https://github.com/ChaehyeonLee/study/blob/master/github_wiki_imgs/damped_mean_2.png" width="800">
+
+### 3.7. Confidence Intervals
 - Statistical inference provides means of computing confidence intervals, which is 95 % confidence intervals
 - This interval narrows as you get more and more evidence
 - Choice of bound affects risk/confidence
@@ -108,76 +111,76 @@ Confidence Intervals
     - Upper bound is risky: there's chance of amazing
 - Reddit uses Wilson interval (for binomial) to rank comments
 
-Domain Consideration: Time
+### 3.8. Domain Consideration: Time
 - Reddit: old stories aren't interesting
     - even if they have many upvotes!
 - eBay: items have short lifetimes
 
-Scoring news stories
+### 3.9. Scoring news stories
 - Hacker News 라는 웹 사이트에서 사용하는 formula를 알아보자
     - they have a very clean simple formula to score things based on time
-- 노트필기 참조 @@@@@@@@@@@2
+
+<img src="https://github.com/ChaehyeonLee/study/blob/master/github_wiki_imgs/hacker_news_algorithm.png" width="800">
+
 - Net upvotes, polynomially decayed by age
 - Old items scored mostly by vote
 - Multiplied by item penalty terms
     - incorporate community goals into score
 
-Q. > What is the purpose of the polynomial decay applied to the net vote count?
+#### Q. > What is the purpose of the polynomial decay applied to the net vote count?
 A. > To decrease the impact of later votes on highly-voted posts, allowing new but interesting topics to overcome older popular topics.
 
-Reddit algorithm (c. 2010)
+### 3.10. Reddit algorithm (c. 2010)
 - treats the up votes and the time completely independently
 - It just add two terms based on them
-- 노트필기 참조 @@@@@@@@@@3
 
-Ranking Wrap-Up
+<img src="https://github.com/ChaehyeonLee/study/blob/master/github_wiki_imgs/reddit_algorithm.png" width="800">
+
+### 3.11. Ranking Wrap-Up
 - There are some theoretically grounded approaches(confidence interval, damping as well as putting in logarithms and exponential decay terms)
 - Many sites use ad-hoc methods; that you put together to find something that works and experimented with it, and see if the the site looks like what you wanted to look like particularly if you have a team that exerts a strong deal influence of what the site looks like.
 - Most formulas have constants(such as the gravity term used on hacker news), will be highly service-dependent
 - Can manipulate for 'good' or 'evil'; to exert a lot of influence and control over exactly the kinds of things that show up. Or to more gently encourage certain behaviors or certain types of experiences on the site whether this is good or bad we're really depend on the reaction you get from the community. Some communities are going to go along more with the influence exerted by the site operator whereas others will be a lot more skeptical of overt manipulation
 - Build based on domain properties, goals
 
-Predict with sophisticated score?
+### 3.12. Predict with sophisticated score?
 - Theoretically a fine thing to do; Theoretically it's a fine thing to do to use say a damp mean in order as the aggregate preference that you show
 - Be careful with transparency/scrutability (Be careful with how you present it. So it's not to confuse users)
 
-Conclusion
+### 3.13. Conclusion
 - Sparsity, inconsistency, temporal concerns make data messy
 - Simple scoring doesn't necessarily match the domain or business
 - There are good ways to deal with this(decay, time, penalties, damping)
 - We'll see more normalizations later
 
--------------
-(External Readings on Ranking and Scoring)
+
+### 3.14. External Readings on Ranking and Scoring
 - How Not to Sort by Average Rating
     - http://www.evanmiller.org/how-not-to-sort-by-average-rating.html
-    - Problem: 내가 web programmer이고, users와 user들이 stuff에 대해 rate한다고 생각해보자. 나는 높은 평가되는 stuff를 위에 두고 낮게 평가되는 stuff를 아래에 위치하게 하고 싶다. I need some sort of "score" to sort by.
-    - Wrong Solution #1: Score = (Positive ratings) - (Negative ratings)
-        - Why it is wrong: 
 - How Hacker News Ranking Algorithm Works
     - https://medium.com/hacking-and-gonzo/how-hacker-news-ranking-algorithm-works-1d9b0cf2c08d
 - How Reddit Ranking Algorithms Work
     - https://medium.com/hacking-and-gonzo/how-reddit-ranking-algorithms-work-ef111e33d0d9
 
+***
 
--------------------------------
 
-< 03. Demographics and Related Approaches >
+## [ 04. Demographics and Related Approaches  ]
 > We've looked at how to do non-personalized summary statistics as a way to generate recommendations. But when we looked at that we realized that the lack of personalization is something that can be a challenge. As a first step towards personalization, we're going to talk about demographics. And related approaches to loosely personalize if not to the individual then to some attributes of the individual.
 
-Demographics: What and Why?
+### 4.1. Demographics: What and Why?
 - Motivation
     - Popularity may not represent my tastes
     - I may be part of an identifiable cohort with different tastes
     - Including non-demographics that my be predictive
 
-OK, But How?
+### 4.2. OK, But How?
 - Start by identifying available demographics(and correlates)
     - Many will require processing or bucketing; e.g., Age is often divided into groups
 - Then explore where your data correlates with demographics
     - Scatterplots, correlations, ...
 
-If You Find Relevant Demographics
+### 4.3. If You Find Relevant Demographics
 - Step 1: Break down summary statistics by demographics
     - E.g., most popular item for women, for men
     - maybe even factorial (e.g., most popular item for men aged 45-60)
@@ -186,7 +189,7 @@ If You Find Relevant Demographics
         - Linear regression for multi-valued(e.g., rating) data
         - Logistic regression for 0/1(e.g. purchase) data
 
-Important!
+### 4.4. Important!
 - You need defaults for unknown demographics
     - May simply be overall preferences
     - May reflect expected demographics of newcomers
@@ -195,7 +198,7 @@ Important!
     - Various sources of data, from advertising networks to loyalty club sign-ups and surveys
     - In some cases, demographics can be "predicted" from data.; e.g., Facebook, not only traditional demographics, but also in may cases, what's called psychographic data. Data about people's psyche including personality and behaviors.
 
-The Power and Limits of Demographics
+### 4.5. The Power and Limits of Demographics
 - In many cases, demographics work because products or content is created to reach them:
     - Television programs
     - Magazine articles and advertisements
@@ -206,17 +209,20 @@ The Power and Limits of Demographics
 - So, demographics are never going to be a perfect solution, even if they can sometimes be a valuable solution.
 
 
--------------------------------
+***
 
-< 04. Product Association Recommenders >
+
+## [ 05. Product Association Recommenders ]
 > In an earlier lecture, we talked about the fact that non-personalized recommendations lack context(sundae 아이스크림에 어울리는 소스로 케쳡을 추천하게 되는 예시). As we look today at product association recommenders, we're looking at the very specific context of a product or small set of products that a customer is currently looking at or consuming as our example of a way to constrain what's recommended.
 
-Ephemeral, Contextual Personalization(ephemeral: it's not long-lasting, it's for the moment/ contextual: it's tied to what I'm doing right now)
+### 5.1. Ephemeral, Contextual Personalization
+- ephemeral: it's not long-lasting, it's for the moment
+- contextual: it's tied to what I'm doing right now
 - Personalized to "What you are doing"
     - Your current navigation is a reflection of your current interest
     - Does not reflect any long-term knowledge of your preferences
 
-How to Compute?
+### 5.2. How to Compute?
 - Version I: Manual Cross-Sell Tables
     - Generated by marketers to reflect perceived cross-sales or up-sales
 - Version II: Data Mining Associations
@@ -224,25 +230,47 @@ How to Compute?
         - Mostly likely to be bought in this context?
         - Most "extra-likely" to be bought in this context?
 
-Start Simple
+### 5.3. Start Simple
 - Start simple: percentage of X-buyers who also bought Y; divide the counts ...
 ￼
-    - Intuitively right, but is it useful? What if X is anchovy paste and Y is bananas??
-    - Challenge - doesn't compensate for overall popularity of Y
-    - Imagine that we have 1 million market transactions, 800,000 of which include buying a chocolate bar at the check-out counter. We also have 200,000 transactions that include ice cream, and 100,000 of the ice cream purchases include a chocolate bar as well. That means that there is a 50% chance that an ice cream purchaser will buy a chocolate bar (which is pretty high, and may be the most-associated product). But there is also a ⅞ chance (87.5%) of buying a chocolate bar if the customer isn’t buying ice cream. Does that make it a good recommendation?
 
-Bayes' Law
-￼
+<img src="https://github.com/ChaehyeonLee/study/blob/master/github_wiki_imgs/simple.png" width="70">  
+  
+  
+- Intuitively right, but is it useful? What if X is anchovy paste and Y is bananas??
+- Challenge - doesn't compensate for overall popularity of Y
+- Imagine that we have 1 million market transactions, 800,000 of which include buying a chocolate bar at the check-out counter. We also have 200,000 transactions that include ice cream, and 100,000 of the ice cream purchases include a chocolate bar as well. That means that there is a 50% chance that an ice cream purchaser will buy a chocolate bar (which is pretty high, and may be the most-associated product). But there is also a ⅞ chance (87.5%) of buying a chocolate bar if the customer isn’t buying ice cream. Does that make it a good recommendation?
 
-Other solutions
+### 5.4. Bayes' Law
+
+<img src="https://github.com/ChaehyeonLee/study/blob/master/github_wiki_imgs/bayes_law_1.png" width="200">
+  
+- Now, we look at how much more likely Y is than it was before:  
+
+<img src="https://github.com/ChaehyeonLee/study/blob/master/github_wiki_imgs/bayes_law_2.png" width="85">  
+
+
+-  "how likely am I to buy those bananas(Y) given that I just bought the anchovy paste(X)" versus "the probability of Bananas(Y) alone"
+- If that ratio comes close to 1, then X didn't change anything.
+- On the other hand, if I'm three times more likely to buy garlic, after I've bought anchovy paste, then I am to buy garlic without. Then suddenly I've come up with something where there's greater probability that it's relevant in this particular context. And that might be a better recommendation in some cases than just trying to sell bananas.
+
+### 5.5. Other solutions
 - Association rule mining brings us the lift metric:
 ￼
-    - This looks at non-directional association
-    - More generally association rules look at baskets of products, not just individuals. And in fact recommenders can use baskets of products as well.
-    - example >> Let's assume for the moment that X is ketchup and Y is ground beef. If the probability of buying ketchup in a trip to the supermarket is 10%, and the probability of buying ground beef in the supermarket is 20%. Then if we don't know anything else, and thy were independent, the probability of the two, the product on the bottom, would be 2 %(10/100 곱하기 20/100 = 2/100이므로). But it turns out people put ketchup on hamburgers a lot and so it may be that we find out the probability that both happen together is higher than that, maybe it's 8 %. Most of the time that somebody's buying ketchup they're also getting beef. And much of the time that they're getting beef they're also getting ketchup. If that were the case, that lift the 8% over 2%, a factor of four lift, says that these products are four times more likely to be purchased together than if they had no relationship to each other and were totally independent.
+<img src="https://github.com/ChaehyeonLee/study/blob/master/github_wiki_imgs/other_solution.png" width="130">
+
+- This looks at non-directional association
+- More generally association rules look at baskets of products, not just individuals. And in fact recommenders can use baskets of products as well.
+- example
+  - Let's assume for the moment that X is ketchup and Y is ground beef.
+  - If the probability of buying ketchup in a trip to the supermarket is 10%, and the probability of buying ground beef in the supermarket is 20%.
+  - Then if we don't know anything else, and they were independent, the probability of the two, the product on the bottom, would be 2 %(10/100 곱하기 20/100 = 2/100이므로).
+  - But it turns out people put ketchup on hamburgers a lot and so it may be that we find out the probability that both happen together is higher than that, maybe it's 8 %. Most of the time that somebody's buying ketchup they're also getting beef.
+  - And much of the time that they're getting beef they're also getting ketchup.
+  - If that were the case, that lift the 8% over 2%, a factor of four lift, says that these products are four times more likely to be purchased together than if they had no relationship to each other and were totally independent.
 
 
-Some take-away lessons
+### 5.6. Some take-away lessons
 - Product association recommenders use present context to provide more relevant recommendations
     - Current products; path; links
 - Can compute product associations from prior transaction history
@@ -250,6 +278,9 @@ Some take-away lessons
 - Such recommendations can be targeted for additional or replacement purchases
 
 
--------------------------------
+***
 
-< 05. Module Assessments >
+
+## [ 05. Module Assessments ]
+## [ 06. Non-Personalized and Stereotyped Recommenders Quiz ]
+## [ 07. Programming Non-Personalized Recommenders with LensKit ]

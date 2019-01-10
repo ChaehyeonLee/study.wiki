@@ -281,6 +281,6 @@ A. > To decrease the impact of later votes on highly-voted posts, allowing new b
 ***
 
 
-## [ 05. Module Assessments ]
-## [ 06. Non-Personalized and Stereotyped Recommenders Quiz ]
-## [ 07. Programming Non-Personalized Recommenders with LensKit ]
+## [ 06. Module Assessments ]
+## [ 07. Non-Personalized and Stereotyped Recommenders Quiz ]
+## [ 08. Programming Non-Personalized Recommenders with LensKit ]

@@ -219,7 +219,7 @@ Un-selected is correct
     - we might need a special case if you change your rating; subtract old
   - Decay old profile and mix in new(e.g., may decide that profile should be dominated by most recent movies - formula might be 0.95 * old + 0.05 * new, in normalized form)
 
-#### 1.25. Computing Predictions
+### 1.25. Computing Predictions
 - Prediction is the cosine of the angle between the two vectors (profile, item)
 - This is the dot-product of normalized vectors, or if you prefer, the dot product divided by the product of the two lengths
 - Cosine ranges between -1 and 1(0 and 1 if all positive values in vectors) - closer to 1 is better.

@@ -1,6 +1,6 @@
-## 1. React Component Types
+## [ 1. React Component Types ]
 
-#### 1.1 Component Types
+### 1.1 Component Types
 - Can be classified based how they are used(informal ways of classifying the components)
   - Presentational vs Container
     - Presentational: that are purely responsible for rendering the view based on the props that they are passed in
@@ -12,14 +12,14 @@
   - Stateless vs Stateful
 - You begin to see that they can view components as of two kinds
 
-#### 1.2. Presentational Components
+### 1.2. Presentational Components
 - Mainly concerned with rendering the **"view"**
   - How things look(markup, styles)
 - Render the view based on the data that is passed to them in props
 - **Do not maintain their own local state**
   - Can be relaxed to maintain **only UI state** than data
 
-#### 1.3. Container Components
+### 1.3. Container Components
 - Responsible for making things work
   - Data fetching, state updates
 - Make use of presentational components for rendering 
@@ -27,14 +27,14 @@
 - Provide the data to the presentational components
 - Maintain state and communicate with data sources
 
-#### 1.4. React Component Lifecycle
+### 1.4. React Component Lifecycle
 - React Component goes through the following lifecycle stages:
   - Mounting
   - Updating
   - Unmounting
 - Several lifecycle methods available in each stage
 
-#### 1.5. Updating Lifecycle Methods
+### 1.5. Updating Lifecycle Methods
 - Called when a component is being **re-rendered**
   - Can be caused by **changes to props or state**
   - getDerivedStateFrom Props()
@@ -65,14 +65,14 @@ DishdetailComponent.js:14 Dishdetail Component componentDidUpdate invoked
   - But when we selected a dish, that selected dish gets rendered in to the view there
   - One more time, let me click on another item, and then you would see that the sequence is still maintained.
 
-#### 1.6. Class Components
+### 1.6. Class Components
 - Extend React.Component to get class components
 - Need to implement the render() method that returns the view
 - Can have local state
 - Lifecycle hooks
 - But if your component is very **simple** and doesn't require this much of elaborate implementation, there's a much simpler way of implementing React Components. It's called as **Functional Components.**
 
-#### 1.7. Functional Components
+### 1.7. Functional Components
 - Simplest way to define React components
 - JavaScript function that returns a React element, or a collection of React elements that define the view
 - **Simply receives a "props" object as a parameter**
@@ -194,7 +194,7 @@ import { Card, CardImg, CardText, CardBody, CardTitle } from 'reactstrap';
 export default DishDetail;
 ```
 ## 2. React Router
-#### 2.1. Virtual DOM
+### 2.1. Virtual DOM
 - Browser DOM is a browser object
   - When you render something in your web page, the Browser DOM is built up, and so any changes that you want to make to your web page will be effected when you make changes to the Browser DOM.
 - Virtual DOM is a React object
@@ -205,7 +205,7 @@ export default DishDetail;
     - Any changes are reflected at the Virtual DOM first. And then, after that, we will see how the Browser DOM gets manipulated.
   - Created completely from scratch on every setState
 
-#### 2.2. Virtual DOM Diffing and Re-rendering
+### 2.2. Virtual DOM Diffing and Re-rendering
 - Not all components make it affected by changes to the state of your application.
 
 
@@ -218,7 +218,7 @@ export default DishDetail;
 - The React application will compare the differences between the previous version of the DOM and the current modified version of the DOM. To notice which parts of the Virtual DOM tree have changed, then you know which of the components need to be re-rendered.
 - These three red components are effected due to the change in the state, then it may result in re-rendering of all those nodes that are marked in purple to the right of this picture. So, only that part of the DOM tree may have to be re-rendered.
 
-#### 2.3. Updating the DOM
+### 2.3. Updating the DOM
 - Diffing algorithm will detect those nodes that are changed
   - Updates the entire sub-tree if diffing detects that two elements are of different types
   - Using "key" you can hint child elements as stable
@@ -229,7 +229,7 @@ export default DishDetail;
     - Incremental rendering
     - It is a lot more faster in performing the diffing and identifying what needs to be changed in the Browser DOM to update the views.
 
-#### 2.4. Exercise: Header and Footer
+### 2.4. Exercise: Header and Footer
 - We will add in Font Awesome based icons to your React application, and also add in a header and footer for our application so that it gets a nice, clean structure for the views within our application.
 - ```yarn add font-awesome@4.7.0```
 - ```yarn add bootstrap-social@5.1.1``` which allows us to create social media buttons in our application.
@@ -434,7 +434,7 @@ address{
     background-color: #512DA8;
 }
 ```
-#### 2.5. React Router
+### 2.5. React Router
 - Collection of navigational components
   - Enables navigation among views(pages)
   - Router components, Route matching components and Navigation components
@@ -442,7 +442,7 @@ address{
   - Can also pass along optional parameters
 - Even though your web application occupies one single page, internally, the views can be navigated amongst each other. And the navigation is effected by the use of bookmarkable URLs.
 
-#### 2.6. Web App Routing
+### 2.6. Web App Routing
 - Install react-router-dom : This makes available to us a Router Component
 - Router Component: <BrowserRouter> (one of the router components)
   - Creates specialized history object
@@ -452,7 +452,7 @@ address{
     - In our application, we'll be using plain URLs without the hash. So, that's why I will apply that BrowserRouter component
   - Enclose your app in BrowserRouter
 
-#### 2.7. Route Matching
+### 2.7. Route Matching
 - The URLs are a way of identifying which view to navigate to.
 - Route matching components: <Route> and <Switch>
   - <Route>'s **path prop** enables specification of the current location's pathname
@@ -462,13 +462,13 @@ address{
   - <Switch> enables **grouping** together several routes
     - Will iterate over all its children and find the first one that matches the path
 
-#### 2.8. Navigation
+### 2.8. Navigation
 - Navigation is supported through the <Link> and <NavLink> components(that is provided by the ReactRouter):
   - <Link> creates links in your application
     - Will render as <a> in the HTML
   - <NavLink> also attaches the _active_ class(CSS) to the link when its prop matches the current location
 
-#### 2.9. Exercise: React Router
+### 2.9. Exercise: React Router
 - Integrate react router into our application and then make use of it to navigate to various views in our application
 - ```yarn add react-router-dom@4.2.2```
 - We use \<Switch\> Component to enclose a couple of \<Route\>s into my main component. 
@@ -541,6 +541,6 @@ to
 ```
 by using \<Link\> from 'react-router-dom'
 
-## Single Page Application
+## [ 02. Single Page Applications ]
 ## Assignment 2: React Router and Single Page Applications
 ## UI Design and Prototyping

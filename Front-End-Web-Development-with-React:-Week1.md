@@ -1,26 +1,26 @@
-## 1. Welcome to Front-End Web Development with React
+## [ 01. Welcome to Front-End Web Development with React ]
 
 
-#### 1.1. Course Outline
+### 1.1. Course Outline
 - React
 - Reactstrap: as a way of styling the views in your React components
 - Redux: as a way of structuring the architecture of your React + Redux application
 - Fetch: for interacting with the server side from our React application
 
 
-## 2. Full-stack Web Development: The Big Picture
+## [ 02. Full-stack Web Development: The Big Picture ]
 
-#### 2.1. Three Tier Architecture. Concerned with UI related issues
+### 2.1. Three Tier Architecture. Concerned with UI related issues
 - Presentation layer: is concerned with delivering the information to the user
 - Business Logic layer: is concerned more about the data, the data validation, the dynamic content processing, and generating the content to be delivered to the user. The business logic layer is also concerned with the rendering of information to the front side, typically in the form of server-side rendering these days.
 - Data Access layer: is concerned with how we store and interact with the data. Typically in the form of a database and access this data through an API(Data persistence, data access through an API.)
 
-#### 2.2. Traditional Web Development
+### 2.2. Traditional Web Development
 - Presentation layer: HTML, CSS, JS
 - Business Logic layer: Ruby, Python, Java, C++, PHP
 - Data Access layer: DBMS
 
-#### 2.3. Full Stack JavaScript Development
+### 2.3. Full Stack JavaScript Development
 There is an increasing trend towards using a single language to implement the entire stack, this being Javascript.  
 for example, 
 - Presentation layer: Single page application using frameworks/Libraries like Angular or React
@@ -28,10 +28,11 @@ for example,
 - Data Access layer: MongoDB which stores data in the form of JSON documents  
 the information exchange between the server side and the client side is usually done using JSON as the format, and the server side supports a REST API endpoint.
 
-## 3. Setting up your Development Environment: Git and Node
+## [ 03. Setting up your Development Environment: Git and Node ]
 JavaScrip which was designed as a scripting language for the browser, has seen deployment far beyond the browser.  
 Node.js has played a significant role in this shift of JavaScript from the browser to the desktop.  
-#### 3.1. What is Node.js?
+
+### 3.1. What is Node.js?
 - Node.js allows us to bring the power of JavaScript to the desktop.
 - Node. js is based on the JavaScript runtime engine that has been built for the Chrome browser.
 - Chrome V8 JavaScript engine has been ported from the browser to run on the desktop and support the execution of JavaScript programs on the desktop.
@@ -43,18 +44,18 @@ So in this, the Chrome V8 engine is at the bottom layer together with libuv form
 On top of it, we have Node Bindings which are also implemented in C++  
 At the top layer, you have the Node.js and Standard Library which are all implemented in JavaScript. and this is what enables us to write JavaScript Programs and run them on the desktop. 
 
-#### 3.2. Node.js Use Cases
+### 3.2. Node.js Use Cases
 - Utilities written in JavaScript for web development:
   - Bower, Grunt, Gulp, Yeoman etc.
 - Server-side Development
   - Web server, Business logic, Database access
 
-#### 3.3. Node Package Manager(NPM)
+### 3.3. Node Package Manager(NPM)
 - NPM manages ecosystem of node modules/packages
 - When you install Node on your computer, NPM automatically gets installed
 - A package contains: JS files, pacakage.json(manifest)
 
-#### 3.4. package.json
+### 3.4. package.json
 - The pacakage.json file serves as documentation for what all other packages that your project is dependent upon.
   - for example, when you set up the lite-server for your project, that will be recorded in the package.json file.
   - So that, subsequently, you can also make use of that package in the future.
@@ -62,7 +63,7 @@ At the top layer, you have the Node.js and Standard Library which are all implem
   - So, even if the package that you depend on changes in the future, you may insist that you want the user to install only a specific version of the package for use within your node application.
 - It makes your builds reproducible, which means that when you share your code with others, then they can also do installation all the node modules.
 
-#### 3.5. Setting up Node.js and NPM
+### 3.5. Setting up Node.js and NPM
 - ```npm init``` this will enable you to configure your package.json file
 - we're goint to install node module called as lite-server. The lite-server will serve up the contents of this folder in a server that it starts up so that you can view the contents in a browser.
 - Given that we have an index.html file, if we sum up this folder then it will be a website and you can view the index.html in a browser.  
@@ -99,28 +100,34 @@ At the top layer, you have the Node.js and Standard Library which are all implem
 ```
   - and save it. An then you would immediately notice that the change that I made to my index.html is reflected into my browser.
   - this provides a very nice way of being able to observe in real time the changes that you make to your code being reflected into your browser.
-## 4. Introduction to React
-#### 4.1. Why JavaScript Libraries/Frameworks?
+
+
+## [ 04. Introduction to React ]
+
+### 4.1. Why JavaScript Libraries/Frameworks?
 - The first thing that we need to realize is that when you complex manipulations of the DOM, especially by fetching data from a server and then update the DOM, it gets fairly complicated using tools like jQuery and plain Vanilla JavaScript. So, that is where the JavaScript libraries and frameworks shine.
 - Well defined application architecture:
   - Model-View-Controller / Model-View-View Model / Model-View-Whatever
     - For a full-fledged web application, we will need a structured way of approaching this, and so that is where software engineering paradigms like the Model-View-Controller, Model-View-ViewModel, help us to structure our web application.
   - Binding of model and view: controllers, view models
   - Flux architecture / Redux
-#### 4.2. Software Library
+
+### 4.2. Software Library
 - Collection of implementations of behavior with a well-defined interface by which the behavior is invoked.
 - Reuse of behavior
 - Modularity
 - e.g., jQuery
-#### 4. 3. Software Framework
+
+### 4. 3. Software Framework
 - Abstraction in which software provides generic functionality that can be selectively changed by additional user-written code
 - Universal, reusable environment that provides particular functionality as part of a larger software platform.
 - e.g., Angular, Ember, Backbone(Ember is the most opinionated among them, Backbone being the least opinionated among these frameworks, and Angular is in between the two.)
-#### 4.3. Library vs Framework
+
+### 4.3. Library vs Framework
 - a library: is a collection of functions that make it easy for us to implement web applications. So, when you leverage a library for implementing web applications, your code is in charge and then simply calls upon the functions provided by the library in order to accomplish some repeated common behavior.
 - a framework: is a particular implementation of a web application where the framework provides generic functionality and your code fills in the details in order to customize that framework for accomplishing the specific application functionality that you want to implement. So, the framework, in this case, takes charge of the overall functionality of your application, and the framework, in turn, calls into your specific code that you implement in order to customize the behavior to accomplish the specific application functionality that you're trying to implement.
 
-#### 4.4. Framework
+### 4.4. Framework
 - Hollywood Principle
   - "Don't call us, we'll call you!"
 - Inversion of Control
@@ -129,7 +136,7 @@ At the top layer, you have the Node.js and Standard Library which are all implem
   - In an imperative approach, the application designer clearly specifies how the work needs to be accomplished or how the application needs to be executed.
   - Whereas, in the declarative approach, the application designer simply specifies what needs to be accomplished and leaves it up to the framework to decide how the work is going to be accomplished.
 
-#### 4.5. JavaScript Frameworks
+### 4.5. JavaScript Frameworks
 - Single Page Application
   - Rich Internet Applications
 - MVC / MVVM / Model-View-Whatever
@@ -137,7 +144,7 @@ At the top layer, you have the Node.js and Standard Library which are all implem
 - Scalable, Reusable, Maintanable JS code
 - Test driven development
 
-#### 4.6. JavaScript Frameworks/Libraries
+### 4.6. JavaScript Frameworks/Libraries
 - Angular
 - Ember
 - Backbone
@@ -149,7 +156,7 @@ At the top layer, you have the Node.js and Standard Library which are all implem
 - Vue
 - Mercury
 
-#### 4.7. What is React?
+### 4.7. What is React?
 - A JavaScript library for building user interfaces
 - React also states that it uses a declarative approach
 - React, indeed, is a component based approach.
@@ -159,7 +166,7 @@ At the top layer, you have the Node.js and Standard Library which are all implem
   - React plays well with any technology stack that you can use behind the seats. 
   - React itself concentrates only on the user interface side of the story. and leaves it up to the application designer to decide how they want to implement the architecture and how they want your application to interact with the back-end server.
 
-#### 4.8. React Vocabulary
+### 4.8. React Vocabulary
 - One-way data flow(especially in the context of the Flux Architecture)
 - JSX
 - Components
@@ -170,7 +177,7 @@ At the top layer, you have the Node.js and Standard Library which are all implem
 - Flux/Redux(architectures)
 - Testing
 
-#### 4.9. Exercise(Getting Started with React)
+### 4.9. Exercise(Getting Started with React)
 - just like 'npm', 'yarn' is yet another package manager that is very useful especially in the React world.
 - Install 'yarn'
   - ```brew install yarn --without-node```
@@ -179,7 +186,7 @@ At the top layer, you have the Node.js and Standard Library which are all implem
 - ```yarn start```
   - your React application will start up and be served using the built in server that is part of the 'create-react-app' ecosystem.
 
-#### 4.10. React Element
+### 4.10. React Element
 - Smallest building blocks of React apps
 - Palin JS objects that are
   - Cheap to create
@@ -193,7 +200,7 @@ At the top layer, you have the Node.js and Standard Library which are all implem
   - And then, in the index.html file, you can see the line ```<div id="root"></div>```
     - this is going to be replaced by what is rendered by index.js
 
-#### 4.11. Rendering to the DOM
+### 4.11. Rendering to the DOM
 - how do we render the view to the DOM?
 - Rendered using ReactDOM. See indexjs
   - ```ReactDOM.render(<App />, document.getElementById('root'));```
@@ -201,7 +208,7 @@ At the top layer, you have the Node.js and Standard Library which are all implem
   - ```<div id="root"></div>```
   - Root DOM node
 
-#### 4.12. JSX
+### 4.12. JSX
 - Symtactic extension to JavaScript
   - which enables us to express react elements using HTML-like syntax.
 - Shorthand notation to represent JavaScript functions calls that evaluate to JavaScript objects.
@@ -210,11 +217,11 @@ At the top layer, you have the Node.js and Standard Library which are all implem
   - In react, the two are combined together, so you would see a mixture of both the UI logic and the rendering logic written in single file as you saw in the app.js file earlier.
 - Many of the standard HTML tags have corresponding react components that are already defined, predefined react components. And hence, we are able to use them freely within our react code.
 
-#### 4.13. Embedding Expressions in JSX
+### 4.13. Embedding Expressions in JSX
 - Th fact that you are mixing UI logic with rendering logic means that you should be able to easily embed JavaScript-like expressions into your JSX code.
   - And indeed, that is quite possible with JSX.
 
-#### 4.14. Exercise: Configuring your React Application
+### 4.14. Exercise: Configuring your React Application
 - The JavaScript part of Bootstrap cannot be directly used together with React. Instead, what we would do in this exercise is configure our React application to used a Bootstrap-based package called as Reactstrap.
   - What Reactstrap supplies is Bootstrap components re-implemented using React components.
 - To configure our React application to make use of Bootstrap classes, 
@@ -258,9 +265,9 @@ export default App;
 
 
 
-## 5. React Components
+## [ 05. React Components ]
 
-#### 5.1. React Components
+### 5.1. React Components
 - We can look at a component as a unit that returns a group of React elements that together render it part of the screen.
   - So, the components acts as a unit for gathering together a bunch of React elements with a common purpose.
 - Components enable you to split your UI into multiple independent, reusable pieces.
@@ -268,13 +275,13 @@ export default App;
 - Furthermore, you can easily control what a component renders by supplying inputs to the component.
 - Different kinds of components can be defined in React.
 
-#### 5.2. Component Conventions
+### 5.2. Component Conventions
 - When you define your own components and add them to React, you should always start the name of the component with a capital letter.
   - This way, the React compiler recognizes that that should be mapped into a corresponding React.createElement(...)
 - Tags starting with lowercase letters are treated as DOM tags
   - And then, this triggers React to use some of the Built-in components corresponding to these HTML tags within React.
 
-#### 5.3. Exercise: React Components Part1
+### 5.3. Exercise: React Components Part1
 - download the Exercise Resources 'images.zip' and unzip it.
 - make 'assets/' folder under 'public/' and move 'images/' under 'assets/'
 - make 'components/' folder under 'src/'
@@ -442,7 +449,7 @@ export default App;
 - In this exercise, we have seen how easy it is for us to add our own component into our React application and then construct the UI off the component using several other React elements and several other components that we imported from Reactstrap and then laid out content on the screen.
 - We have also seen how we can make use of the state of a component to store some data and then make use of that when we construct the UI for the component as we have seen in this exercise.
 
-#### 5.4. State
+### 5.4. State
 - Each component can store its own local information in its "state"
   - Private and fully controlled by the component
   - Can be passed to it's children through the use of 'props'
@@ -454,7 +461,7 @@ export default App;
   - Instead, any update to a state of the component has to be done through the use of that 'this.setState' method.
   - Never change the state by doing something like this ```this.state.selectedDish = dish;```
 
-#### 5.5. Props
+### 5.5. Props
 - JSX attributes are passed into a component as a single object
   - Available in the component as "props"
   - Can pass in multiple attributes
@@ -465,7 +472,7 @@ export default App;
   - <Dishdetail dish = {this.state.dish} comments={this.state.comments} />
     - Here dish is available as props within the Dishdetail Component and can be accessed as this.props.dish, and comments as this.props.comments
 
-#### 5.6. Handling Events
+### 5.6. Handling Events
 - Handling events is similar to the way you handle events on DOM elements:
   - Use camelCase to specify events
   - Pass function as the event handler
@@ -473,18 +480,18 @@ export default App;
   - <Card onClick={() => this.onDishSelect(dish)}>
   - if you don't have any parameters or data to be passed back to the event handler. then you can simply say this.onDishSelct instead of defining it as the arrow function.
 
-#### 5.7. Lifting State Up
+### 5.7. Lifting State Up
 - For example, if several components have a shared state and any change to the state needs to be automatically seen by all these components, then it is better to move the state to a common ancestor of all these components, and ensure that any state changes will be sent back up to that common ancestor.
 - Changes to data in one component needs to be reflected to another component and this is where by lifting the state up makes it more convenient for you to handle this.
 
-#### 5.8. Lists and Keys
+### 5.8. Lists and Keys
 - Lists are handled similar to JavaScript
 - for example, if you have an array, and you want to iterate over all the items in the array and then convert it into a list, you can easily do that using the map (JavaScript function).
 - Keys should be given to elements inside the array
   - Help identify which items have changed, are added or removed.
   - As you recall, react only modifies those parts of the DOM tree that need to be updated.
 
-#### 5.9. Exercise: React components Part2
+### 5.9. Exercise: React components Part2
 - As a first step in this exercise, I'm going to remove these dishes from 'this.state' then move it into a separate file, so that my code looks more cleaner and better organized.
 - Furthermore, I'm going to lift the state information up to the App component.
 - So, to do that, going to the 'src/' folder, I'm going to create a new subfolder in there named, 'shared/' subfolder
@@ -684,7 +691,7 @@ export default Menu;
 - We also saw how we can respond to events, in this case, the onClick event on any card in the UI,
 - and how we render the details of the dish using the card component from reactstrap
 
-#### 5.10. React Component Lifecycle
+### 5.10. React Component Lifecycle
 - Every Class Component has a life cycle associated with it.
 - Each React component, as in when it is required, will be created by React and then added into the DOM of your entire application.
 - So, every time a React component needs to be included into your applications view, then the component that hosts the specific part of the view will be created and added into the overall React component hierarchy.
@@ -695,7 +702,7 @@ export default Menu;
 - creation-> mounting-> existing in the hierarchy(and updating if the view of the component needs to be updated)-> unmounting-> disappearing at that point
 - In every stage of this life cycle, React provides several life cycle hooks or life cycle methods that can be invoked to perform certain operations.
 
-#### 5.11. Mounting Lifecycle Methods
+### 5.11. Mounting Lifecycle Methods
 - Called when an instance of a component is being created and inserted into the DOM:
   - constructor()
   - getDerivedStateFromProps()
@@ -778,12 +785,12 @@ class Menu extends Component {
 
 export default Menu;
 ```
-#### 5.12. React Developer Tools(react-devtools)
+### 5.12. React Developer Tools(react-devtools)
 - https://github.com/facebook/react-devtools
 - This will be very useful as you're developing your React application.
 - Because when your React application gets created and rendered, you can easily watch various aspects of your React application including the DOM hierarchy, which will enable you to check for any errors.
-## 6. Assignment 1:React Components
+## [ 06. Assignment 1:React Components ]
 - task1: to move the display of the selected dish into its own component
 - task2: to show the details of the dish using a Card component
 - task3: to show the list of comments about the selected dish as shown here.
-## 7. Ideation
+## [ 07. Ideation ]

@@ -542,5 +542,12 @@ to
 by using \<Link\> from 'react-router-dom'
 
 ## [ 02. Single Page Applications ]
+
+### 2.1 Traditional Web Sites
+- If you visit a website, you may be requesting for access to a particular page.
+  - Typically, the index.html page is the first one that you fetch when you visit website.
+- When the page is downloaded form the server to your browser and then this will be displayed in your browser.(include not just the index.html but also other resources that may be needed to be downloaded in order to construct the index.html page)
+- Subsequently, if you navigate to another page in your website(e.g., contactus.html)
+
 ## Assignment 2: React Router and Single Page Applications
 ## UI Design and Prototyping

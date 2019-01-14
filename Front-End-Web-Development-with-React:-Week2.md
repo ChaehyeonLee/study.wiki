@@ -548,6 +548,12 @@ by using \<Link\> from 'react-router-dom'
   - Typically, the index.html page is the first one that you fetch when you visit website.
 - When the page is downloaded form the server to your browser and then this will be displayed in your browser.(include not just the index.html but also other resources that may be needed to be downloaded in order to construct the index.html page)
 - Subsequently, if you navigate to another page in your website(e.g., contactus.html)
+  - this will result in your browser sending another request to the server to fetch the second page.
+  - So it will initiate an entire request to server and then all the resources needed for constructing the second page will have to be downloaded from the server.
+- So, as you move from one page to another page, it will involve every new page to be loaded from the server and **this would involve a roundtrip time** to the server to fetch all the resources required for constructing those pages.
+- Now, imagine that your website has many pages, then obviously, every 
+
+
 
 ## Assignment 2: React Router and Single Page Applications
 ## UI Design and Prototyping

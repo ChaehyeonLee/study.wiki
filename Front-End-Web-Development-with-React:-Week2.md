@@ -546,14 +546,52 @@ by using \<Link\> from 'react-router-dom'
 ### 2.1 Traditional Web Sites
 - If you visit a website, you may be requesting for access to a particular page.
   - Typically, the index.html page is the first one that you fetch when you visit website.
-- When the page is downloaded form the server to your browser and then this will be displayed in your browser.(include not just the index.html but also other resources that may be needed to be downloaded in order to construct the index.html page)
+- When the page is downloaded from the server to your browser and then this will be displayed in your browser.(include not just the index.html but also other resources that may be needed to be downloaded in order to construct the index.html page)
 - Subsequently, if you navigate to another page in your website(e.g., contactus.html)
   - this will result in your browser sending another request to the server to fetch the second page.
   - So it will initiate an entire request to server and then all the resources needed for constructing the second page will have to be downloaded from the server.
 - So, as you move from one page to another page, it will involve every new page to be loaded from the server and **this would involve a roundtrip time** to the server to fetch all the resources required for constructing those pages.
-- Now, imagine that your website has many pages, then obviously, every 
+- Now, imagine that your website has many pages, then obviously, every single piece that your web page requires for rendering will require a full roundtrip time to the servers.
+- What you would notice often is that many of these pages have a lot in common.(e.g., header, footer and some other piece of information)
+- With the use of caching on the browser side, you can mitigate some of these problems by reusing the already fetched resources from your cache, but still every new page that you navigate to will require an entire page to be reloaded from the server side.
 
+### 2.2 Single Page Applications
+- In a single-page application, typically, we have developed a web application. 
+- So, when the browser navigates to the website, then this will request for the web application to be downloaded from the server side. So this will be , for example, contained in a master page like index.html, which will trigger an entire set of assets that are required for rendering your web app to be downloaded to your client side. And how these assets are packaged depends upon how you design your application and also what framework you use to design your web application.
+- But nevertheless, you have **one single large download** at the start of your web application.
+- Subsequent changes to the client side, for example, initiated by a click on a link, will initiate a new request to the server side.
+- But in this case, very often you're only downloading some data, perhaps in the form of JSON data from the server side.
+- So, in this case, each of these may require only access to a server just to download the JSON data, which then may enable you to completely render the new view in your single-page application.
+- So, the initial page download, of course, is always there but most subsequent interactions with the server will be simply for downloading data, typically in the form of JSON or XML depending on how you design your data format.
+- So, in this circumstances, **you will save a lot of roundtrip time to the server for downloading a lot of assets**. That, indeed, is the significant feature of single-page applications.
+- Now, with **pre-rendering of some of the views on the server side itself**, you can even mitigate some of the initial downloading time for your web application.
+- Also, single-page applications enables you to deliver a user experience that is more closer to what they see with desktop applications. Once the initial web app is downloaded, thereafter, most other interactions would seem like you are interacting with a desktop application.
 
+### 2.3. What is Single Page Application?
+- Web application or web site that fits in a single page
+  - No need to reload the entire page
+  - UX like a desktop/native application
+  - Most resources are retrieved with a single page load
+  - Redraw parts of the page when needed without requiring a full server roundtrip
+Of course, this doesn't come without its own set of issues that need to be addressed.  
 
+### 2.4. Challenges in SPA
+- Search engine optimization
+  - They are not optimized for search engines.
+  - So, if you have search engines that crawl your website to extract data and index information, then single-page applications may not necessarily be cooperative in this case.
+  - But, even search engine optimization with the current day framework have come far down the road.
+- Partitioning the responsibility between client and server
+  - how much of the web construction should be offloaded to the client side as opposed to the server side?
+  - So, the server is pretty much acting as a data source in single-page applications and much of the work is offloaded to the client side.
+  - From one perspective, this gives you much more scalable way of delivering your web application to your client side because much of the rendering work is done on the client side. Now you can optimize this to some extent to offset the initial download of the web application from the server side by doing part of the rendering on the server side.
+- Maintaining history
+  - When you click on a back button or a forward button, where would you take the user to?
+  - Do you save enough information that you'll be able to navigate among the different views of your application and so on?
+- Analytics
+  - How do you support analytics on your web page?
+  - How do you collect the analytics data and so on?
+- Speeding up the initial page load
+  - Speeding up the initial page load is something that is of concern when you are designing a web application.
+  - You can mask a little bit of the initial download time for the web application by doing partial rendering from the server side itself
 ## Assignment 2: React Router and Single Page Applications
 ## UI Design and Prototyping

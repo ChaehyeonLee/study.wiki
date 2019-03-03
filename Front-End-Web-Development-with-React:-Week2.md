@@ -541,9 +541,9 @@ to
 ```
 by using \<Link\> from 'react-router-dom'
 
-## [ 02. Single Page Applications ]
+## [ 03. Single Page Applications ]
 
-### 2.1 Traditional Web Sites
+### 3.1 Traditional Web Sites
 - If you visit a website, you may be requesting for access to a particular page.
   - Typically, the index.html page is the first one that you fetch when you visit website.
 - When the page is downloaded from the server to your browser and then this will be displayed in your browser.(include not just the index.html but also other resources that may be needed to be downloaded in order to construct the index.html page)
@@ -555,7 +555,7 @@ by using \<Link\> from 'react-router-dom'
 - What you would notice often is that many of these pages have a lot in common.(e.g., header, footer and some other piece of information)
 - With the use of caching on the browser side, you can mitigate some of these problems by reusing the already fetched resources from your cache, but still every new page that you navigate to will require an entire page to be reloaded from the server side.
 
-### 2.2 Single Page Applications
+### 3.2 Single Page Applications
 - In a single-page application, typically, we have developed a web application. 
 - So, when the browser navigates to the website, then this will request for the web application to be downloaded from the server side. So this will be , for example, contained in a master page like index.html, which will trigger an entire set of assets that are required for rendering your web app to be downloaded to your client side. And how these assets are packaged depends upon how you design your application and also what framework you use to design your web application.
 - But nevertheless, you have **one single large download** at the start of your web application.
@@ -567,7 +567,7 @@ by using \<Link\> from 'react-router-dom'
 - Now, with **pre-rendering of some of the views on the server side itself**, you can even mitigate some of the initial downloading time for your web application.
 - Also, single-page applications enables you to deliver a user experience that is more closer to what they see with desktop applications. Once the initial web app is downloaded, thereafter, most other interactions would seem like you are interacting with a desktop application.
 
-### 2.3. What is Single Page Application?
+### 3.3. What is Single Page Application?
 - Web application or web site that fits in a single page
   - No need to reload the entire page
   - UX like a desktop/native application
@@ -575,7 +575,7 @@ by using \<Link\> from 'react-router-dom'
   - Redraw parts of the page when needed without requiring a full server roundtrip
 Of course, this doesn't come without its own set of issues that need to be addressed.  
 
-### 2.4. Challenges in SPA
+### 3.4. Challenges in SPA
 - Search engine optimization
   - They are not optimized for search engines.
   - So, if you have search engines that crawl your website to extract data and index information, then single-page applications may not necessarily be cooperative in this case.

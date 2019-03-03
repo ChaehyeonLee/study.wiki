@@ -230,7 +230,7 @@ At the top layer, you have the Node.js and Standard Library which are all implem
   - These two together will enable us to make use of React components based re-implementation of the various Bootstrap components.
 - To configure our React application to make use of Bootstrap, let's go and first open up the index.js file
   - right before the ```import './index.css';```, write ```import 'bootstrap/dist/css/bootstrap.min.css'
-  - Note that I am importing Bootstrap fist and then the index.css later, So if I add my own customization CSS classes, that can override the default Bootstrap classes if required.
+  - Note that I am importing Bootstrap first and then the index.css later, So if I add my own customization CSS classes, that can override the default Bootstrap classes if required.
 - I'm going to go into the app.js file and then reconfigure my React application to make use of the Bootstrap component.
   - import reactstrap, ```import { Navbar } from 'reactstrap'
   - and, change inside ```<div className="App"> ... </div>``` to ```<Navbar dark color="primary"></Navbar>```

@@ -593,5 +593,38 @@ Of course, this doesn't come without its own set of issues that need to be addre
 - Speeding up the initial page load
   - Speeding up the initial page load is something that is of concern when you are designing a web application.
   - You can mask a little bit of the initial download time for the web application by doing partial rendering from the server side itself
+
+### 3.5. React Router
+- Paths specified as a URL
+- Paths can also carry parameter values:
+  - e.g., /menu/42
+  - where 42 is a route parameter
+- Route parameters specified in the path specification as a token
+  - e.g., path: 'menu/:id'
+  - where 'id' becomes a token which gives the route parameter
+
+### 3.6. React Parameters
+- Route parameters can be specified using a link parameter while specifying the link
+  - e.g., ```<Link to{`/menu/${dish.id}`}>```
+  - Note that when we specify something like this we'll have to enclose this in **"back quotes"**
+  - **"back quotes"** means whatever is enclosed inside here, so if I put a JavaScript value there that would be evaluated and then replace that value there.
+  - The same procedure can be used also in NavLink or wherever you want to pass this information over
+- Route passes three props to the component:
+  - _**match, location, history**_
+  - match: the one that carries the route parameters inside it as its own properties.
+  - location: where you are in the URL location
+  - history: will allow you to go back
+  - We'll look at how the match prop can be used to extract the parameter that is passed in the URL.
+
+### 3.7. match Object
+- This match object enables us to determine a path
+- match object provides information about how a <Route path> matched the URL
+  - params: an object that contains key/value pair parsed from the URL corresponding to the dynamic segments of the path
+  - e.g., if path is specified as **/menu/:id**, then a path like **/menu/42** will result in **match.params.id** being equal to **"42"**
+
+
+
+Breadcrumbs
+
 ## Assignment 2: React Router and Single Page Applications
 ## UI Design and Prototyping

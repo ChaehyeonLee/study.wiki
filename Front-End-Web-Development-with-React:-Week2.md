@@ -623,8 +623,14 @@ Of course, this doesn't come without its own set of issues that need to be addre
   - e.g., if path is specified as **/menu/:id**, then a path like **/menu/42** will result in **match.params.id** being equal to **"42"**
 
 
-
-Breadcrumbs
-
+### 3.8. Exercise: Single Page Applications Part2
+- Breadcrumbs allows me to add some information to the top of the menu page
+- ```const DishWithId = () => { ... }```
+  - When this is invoked this will get that parameter that is required.
+- 
+```
+<Route exact path="/menu" component={() => <Menu dishes={this.state.dishes} />} />  
+<Route path="/menu/:dishId" component={DishWithId} />
+```
 ## Assignment 2: React Router and Single Page Applications
 ## UI Design and Prototyping
